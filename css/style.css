@@ -31,6 +31,7 @@ button.big .price { font-size: 11px; font-weight: 900; color: #b07a20; }
 #starBar { display: block; width: 44px; height: 9px; border-radius: 9px; background: #f5e3e3; overflow: hidden; margin-left: 4px; }
 #starBar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffcf4a, #ff9fb7); border-radius: 9px; transition: width 0.4s; }
 #worldName { margin-left: auto; font-size: 15px; }
+@media (max-width: 480px) { #worldName .wn { display: none; } #worldName { font-size: 22px; padding: 6px 10px; } }
 
 /* Kamera: drehen + Etagen (hoch: rechts mittig, quer: links) */
 #camBtns { position: absolute; right: calc(8px + var(--safeR)); top: calc(190px + var(--safeT)); display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
@@ -77,6 +78,8 @@ button.big .price { font-size: 11px; font-weight: 900; color: #b07a20; }
 #cTabs::-webkit-scrollbar, #cList::-webkit-scrollbar { display: none; }
 #cTabs button { flex: none; min-width: 52px; height: 48px; border-radius: 16px; background: #fff; font-size: 22px; box-shadow: 0 3px 0 rgba(214, 140, 165, 0.3); }
 #cTabs button.on { background: var(--rosa); box-shadow: 0 0 0 3px var(--rosa2); }
+#cTabs button.want { box-shadow: 0 0 0 3px #7fdc95, 0 3px 0 rgba(110, 180, 130, 0.5); }
+#cTabs button.want.on { box-shadow: 0 0 0 3px #7fdc95, 0 0 0 6px var(--rosa2); }
 #cList { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 4px; scrollbar-width: none; touch-action: pan-x; }
 .item { flex: none; width: 84px; height: 96px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 rgba(214, 140, 165, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; touch-action: pan-x; }
 .item .ic { font-size: 34px; line-height: 1.1; }
@@ -101,6 +104,7 @@ button.big .price { font-size: 11px; font-weight: 900; color: #b07a20; }
 .toast .e { font-size: 26px; vertical-align: middle; margin-right: 6px; }
 @keyframes tin { 0% { opacity: 0; transform: translateY(-12px) scale(0.9); } 10% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
 #modal { position: absolute; inset: 0; background: rgba(90, 50, 70, 0.28); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 20; }
+#modal.ueberStart { z-index: 35; }   /* Neu-anfangen-Frage über dem Startbildschirm (z 30), unter dem Ladebild (z 40) */
 #modal .card { background: var(--creme); border-radius: 28px; padding: 16px; width: min(560px, 100%); max-height: calc(100% - 10px); overflow: auto; box-shadow: 0 12px 40px rgba(90, 50, 70, 0.3); animation: pop 0.25s; }
 @keyframes pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: none; opacity: 1; } }
 #modal h2 { margin: 2px 0 10px; font-size: 22px; text-align: center; }

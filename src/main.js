@@ -16,7 +16,7 @@ import { ITEM, FS, CELL, footprint, itemHeight } from './core/catalog.js';
 import { SIZES } from './core/sizes.js';
 const furnSize = (model) => SIZES['moebel/' + model] || [0.5, 0.5, 0.5];
 import { allRooms, parseRoomId, getRoom } from './core/hotel.js';
-import { FH, cellCenter, LOBBY, wingLevel, wingY, wingZc, backZ, HALF_W, LOBBY_Z1 } from './core/layout.js';
+import { FH, cellCenter, LOBBY, wingLevel, wingY, wingZc, backZ, HALF_W, LOBBY_Z1, LOBBY_Z0, CORR, ROOM_D } from './core/layout.js';
 import { furnitureCenter } from './core/path.js';
 import { WORLDS, WORLD_LIST, worldUnlocked } from './worlds/index.js';
 import { newSlot, loadSlot, saveSlot, setLastSlot } from './core/save.js';
@@ -186,6 +186,7 @@ app.furnPlacement = furnPlacement;
 
 // ---------- Gäste-Darstellung: Blickrichtung, Hüpfen (Mond), Reaktionen, Raumanzug ----------
 const HOP_IN = 1.05, HOP_OUT = 1.9;
+const WAND_M = 0.5;    // halbe Körperbreite eines Gasts (Hase/Schwein 1,25 m × PET_SCALE 0,8) als Wandabstand
 function guestStates(dt) {
   const states = new Map(), sim = app.sim, phys = app.world.physik;
   const gEff = CFG.g * (phys.schwerkraft || 1);
@@ -237,6 +238,13 @@ function guestStates(dt) {
       } else { anim = Math.sin(ph * 3) > 0.3 ? 'dance' : 'eat'; }
     }
     if (g.inLift) { anim = 'idle'; }
+    // Im Zimmer: Körper nicht in Außen-/Trennwände ragen lassen (nur Darstellung; Tür liegt an der Gangseite, dort kein Abstand)
+    if (CFG.wandabstand && !suit && !g.onto && !g.inLift && z < LOBBY_Z0 && Math.abs(x) > CORR / 2 + 0.05) {
+      const m = WAND_M; const sx0 = Math.sign(x) || 1;
+      if (Math.abs(x) > HALF_W - m) x = sx0 * (HALF_W - m);
+      const loc = ((LOBBY_Z0 - z) % ROOM_D + ROOM_D) % ROOM_D;
+      if (loc < m) z = LOBBY_Z0 - Math.floor((LOBBY_Z0 - z) / ROOM_D) * ROOM_D - m; else if (loc > ROOM_D - m) z = LOBBY_Z0 - (Math.floor((LOBBY_Z0 - z) / ROOM_D) + 1) * ROOM_D + m;
+    }
     states.set(g.id, { x, y, z, yaw: v.yaw, anim, animSpeed, sy, sx, tilt, suit });
     v.y = y; v.x = x; v.z = z;
   }

@@ -1,0 +1,3257 @@
+{
+ "gruppe": "g3",
+ "quelle": "http://127.0.0.1:52319/",
+ "seed": 7,
+ "q": "",
+ "geraete": {
+  "hoch": {
+   "sek": 166,
+   "abbruch": "TimeoutError('Page.fill: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#start .slot input[data-i=\\\\\"0\\\\\"]\")\\n')",
+   "fehler": [],
+   "spur": [
+    {
+     "takt": 0.0,
+     "eingabe": "Hotel offen",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 2.03,
+     "bild": "hoch_01_start.png"
+    },
+    {
+     "takt": 2.05,
+     "eingabe": "Autopilot an (Routine im Zeitraffer)",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": [
+       "📖Neu im Album: Schwein"
+      ]
+     }
+    },
+    {
+     "takt": 2.09,
+     "ereignisse": [
+      {
+       "t": 3.453,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 3.462,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      }
+     ]
+    },
+    {
+     "takt": 3.31,
+     "ereignisse": [
+      {
+       "t": 5.426,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 5.454,
+       "ev": "floor",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 6.151,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      }
+     ]
+    },
+    {
+     "takt": 4.77,
+     "bild": "hoch_02_floora.png"
+    },
+    {
+     "takt": 6.78,
+     "bild": "hoch_03_floorb.png"
+    },
+    {
+     "takt": 8.54,
+     "ereignisse": [
+      {
+       "t": 9.23,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 9.238,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 2
+      }
+     ]
+    },
+    {
+     "takt": 9.82,
+     "ereignisse": [
+      {
+       "t": 11.81,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 11.81,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 2
+      }
+     ]
+    },
+    {
+     "takt": 11.1,
+     "ereignisse": [
+      {
+       "t": 13.747,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 3
+      }
+     ]
+    },
+    {
+     "takt": 16.49,
+     "ereignisse": [
+      {
+       "t": 19.13,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 4
+      }
+     ]
+    },
+    {
+     "takt": 17.77,
+     "ereignisse": [
+      {
+       "t": 20.101,
+       "ev": "rating",
+       "hearts": 2,
+       "coins": 28,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 20.174,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 20.174,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 3
+      },
+      {
+       "t": 20.184,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2A"
+      },
+      {
+       "t": 20.197,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2A"
+      },
+      {
+       "t": 20.586,
+       "ev": "sparschwein",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 20.34,
+     "ereignisse": [
+      {
+       "t": 23.048,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 2
+      },
+      {
+       "t": 23.309,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 23.318,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 4
+      },
+      {
+       "t": 23.383,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2B"
+      }
+     ]
+    },
+    {
+     "takt": 21.59,
+     "ereignisse": [
+      {
+       "t": 23.604,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 5
+      }
+     ]
+    },
+    {
+     "takt": 22.83,
+     "ereignisse": [
+      {
+       "t": 25.696,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 5
+      }
+     ]
+    },
+    {
+     "takt": 27.04,
+     "ereignisse": [
+      {
+       "t": 29.346,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 6
+      }
+     ]
+    },
+    {
+     "takt": 30.2,
+     "ereignisse": [
+      {
+       "t": 32.326,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 3
+      },
+      {
+       "t": 32.341,
+       "ev": "star",
+       "hearts": null,
+       "coins": null,
+       "stars": 1,
+       "id": null
+      },
+      {
+       "t": 32.503,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 32.506,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 6
+      }
+     ]
+    },
+    {
+     "takt": 32.3,
+     "bild": "hoch_04_stara.png"
+    },
+    {
+     "takt": 33.88,
+     "bild": "hoch_05_starb.png"
+    },
+    {
+     "takt": 36.04,
+     "bild": "hoch_06_fenster.png"
+    },
+    {
+     "takt": 38.32,
+     "eingabe": "Fenster zu",
+     "ziel": "👍Super!",
+     "xy": [
+      206,
+      544
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "64",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 39.74,
+     "eingabe": "tippe Ausflug",
+     "ziel": "🧺🪙120",
+     "xy": [
+      169,
+      873
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": "🧺 Blumenpicknick",
+      "hud": {
+       "coins": "64",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 41.16,
+     "eingabe": "tippe Mitmachen",
+     "ziel": "▶️Mitmachen!",
+     "xy": [
+      105,
+      484
+     ],
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 45.5,
+     "bild": "hoch_07_ausflug_start.png"
+    },
+    {
+     "takt": 45.53,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 46.2,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 46.85,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 49.15,
+     "bild": "hoch_08_ausflug_tippen.png"
+    },
+    {
+     "takt": 49.16,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 49.76,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 50.47,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 51.18,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 52.98,
+     "bild": "hoch_09_ausflug_tippen.png"
+    },
+    {
+     "takt": 53.0,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 53.67,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 54.34,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 57.69,
+     "bild": "hoch_10_ausflug_endea.png"
+    },
+    {
+     "takt": 60.05,
+     "bild": "hoch_11_ausflug_endeb.png"
+    },
+    {
+     "takt": 61.07,
+     "eingabe": "tippe Zum Hotel",
+     "ziel": "🏨Zum Hotel",
+     "xy": [
+      206,
+      537
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "64",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 62.77,
+     "eingabe": "zurück im Hotel",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 64,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "64",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 64.0,
+     "ereignisse": [
+      {
+       "t": 34.2,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 7
+      },
+      {
+       "t": 35.075,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 4
+      },
+      {
+       "t": 36.128,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 7
+      },
+      {
+       "t": 37.384,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 5
+      },
+      {
+       "t": 37.395,
+       "ev": "ausflugGebaut",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 38.294,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 38.296,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 8
+      },
+      {
+       "t": 41.642,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 8
+      },
+      {
+       "t": 66.796,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 9
+      }
+     ]
+    },
+    {
+     "takt": 65.46,
+     "bild": "hoch_12_ausflugGebauta.png"
+    },
+    {
+     "takt": 67.61,
+     "bild": "hoch_13_ausflugGebautb.png"
+    },
+    {
+     "takt": 69.32,
+     "ereignisse": [
+      {
+       "t": 68.999,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 6
+      },
+      {
+       "t": 70.111,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 70.112,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 9
+      },
+      {
+       "t": 71.597,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 71.599,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 10
+      }
+     ]
+    },
+    {
+     "takt": 71.73,
+     "ereignisse": [
+      {
+       "t": 73.774,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 7
+      },
+      {
+       "t": 73.777,
+       "ev": "star",
+       "hearts": null,
+       "coins": null,
+       "stars": 2,
+       "id": null
+      },
+      {
+       "t": 73.973,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 10
+      },
+      {
+       "t": 74.016,
+       "ev": "floor",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 73.65,
+     "bild": "hoch_14_stara.png"
+    },
+    {
+     "takt": 75.56,
+     "bild": "hoch_15_starb.png"
+    },
+    {
+     "takt": 76.72,
+     "eingabe": "Fenster zu",
+     "ziel": "👍Super!",
+     "xy": [
+      206,
+      528
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 38,
+      "stars": 2,
+      "hearts": 32,
+      "floors": 3,
+      "happy": 6,
+      "served": 7,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "38",
+       "stars": "⭐⭐☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 78.42,
+     "ereignisse": [
+      {
+       "t": 75.116,
+       "ev": "sparschwein",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 77.746,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 11
+      },
+      {
+       "t": 81.148,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 9
+      },
+      {
+       "t": 81.149,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 11
+      },
+      {
+       "t": 81.174,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3A"
+      },
+      {
+       "t": 81.175,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3A"
+      }
+     ]
+    },
+    {
+     "takt": 79.63,
+     "ereignisse": [
+      {
+       "t": 81.942,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 81.944,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 12
+      }
+     ]
+    },
+    {
+     "takt": 82.01,
+     "ereignisse": [
+      {
+       "t": 85.01,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 8
+      },
+      {
+       "t": 85.013,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2B"
+      },
+      {
+       "t": 85.013,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 12
+      },
+      {
+       "t": 85.028,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3B"
+      }
+     ]
+    },
+    {
+     "takt": 84.42,
+     "ereignisse": [
+      {
+       "t": 86.694,
+       "ev": "rating",
+       "hearts": 4,
+       "coins": 42,
+       "stars": null,
+       "id": 10
+      },
+      {
+       "t": 87.525,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 13
+      }
+     ]
+    },
+    {
+     "takt": 86.94,
+     "ereignisse": [
+      {
+       "t": 89.659,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 13
+      }
+     ]
+    },
+    {
+     "takt": 89.39,
+     "ereignisse": [
+      {
+       "t": 92.327,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 14
+      }
+     ]
+    },
+    {
+     "takt": 91.82,
+     "ereignisse": [
+      {
+       "t": 94.146,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 12
+      },
+      {
+       "t": 94.925,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 14
+      }
+     ]
+    },
+    {
+     "takt": 95.42,
+     "ereignisse": [
+      {
+       "t": 97.925,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 15
+      }
+     ]
+    },
+    {
+     "takt": 97.79,
+     "ereignisse": [
+      {
+       "t": 99.98,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 11
+      },
+      {
+       "t": 100.18,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 100.182,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 15
+      }
+     ]
+    },
+    {
+     "takt": 99.0,
+     "ereignisse": [
+      {
+       "t": 102.055,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 16
+      }
+     ]
+    },
+    {
+     "takt": 101.39,
+     "ereignisse": [
+      {
+       "t": 104.305,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3B"
+      },
+      {
+       "t": 104.311,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3B"
+      },
+      {
+       "t": 104.312,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 16
+      }
+     ]
+    },
+    {
+     "takt": 103.79,
+     "ereignisse": [
+      {
+       "t": 106.654,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 13
+      },
+      {
+       "t": 106.66,
+       "ev": "star",
+       "hearts": null,
+       "coins": null,
+       "stars": 3,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 105.08,
+     "bild": "hoch_16_stara.png"
+    },
+    {
+     "takt": 107.48,
+     "bild": "hoch_17_starb.png"
+    },
+    {
+     "takt": 108.99,
+     "bild": "hoch_18_mond_freia.png"
+    },
+    {
+     "takt": 110.61,
+     "bild": "hoch_19_mond_freib.png"
+    },
+    {
+     "takt": 111.84,
+     "eingabe": "tippe Hinfliegen (Mond)",
+     "ziel": "🚀Hinfliegen",
+     "xy": [
+      105,
+      514
+     ],
+     "zustand": {
+      "mode": "loading",
+      "world": "mond",
+      "coins": 231,
+      "stars": 3,
+      "hearts": 66,
+      "floors": 3,
+      "happy": 13,
+      "served": 14,
+      "stuck": 0,
+      "guests": 5,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "231",
+       "stars": "⭐⭐⭐☆☆"
+      },
+      "toasts": [
+       "🐝Überraschung! Eine Biene ist da!"
+      ]
+     }
+    },
+    {
+     "takt": 118.28,
+     "bild": "hoch_20_mondhotela.png"
+    },
+    {
+     "takt": 120.26,
+     "bild": "hoch_21_mondhotelb.png"
+    },
+    {
+     "takt": 121.61,
+     "eingabe": "tippe Menü",
+     "ziel": "☰",
+     "xy": [
+      34,
+      35
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "mond",
+      "coins": 231,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 2,
+      "queue": 2,
+      "tut": null,
+      "modal": "☰ Menü",
+      "hud": {
+       "coins": "231",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": [
+       "📖Neu im Album: Panda"
+      ]
+     }
+    },
+    {
+     "takt": 123.35,
+     "bild": "hoch_22_menu.png"
+    },
+    {
+     "takt": 124.22,
+     "eingabe": "tippe Spielstand wechseln",
+     "ziel": "👧Spielstand wechseln",
+     "xy": [
+      206,
+      458
+     ],
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 231,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 3,
+      "queue": 3,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": [
+       "📖Neu im Album: Hund"
+      ]
+     }
+    },
+    {
+     "takt": 126.64,
+     "bild": "hoch_23_start_mit_stand.png"
+    },
+    {
+     "takt": 127.37,
+     "eingabe": "tippe Neu anfangen",
+     "ziel": "🗑️Neu anfangen",
+     "xy": [
+      206,
+      313
+     ],
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 231,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 4,
+      "tut": null,
+      "modal": "🗑️",
+      "hud": null,
+      "toasts": [
+       "📖Neu im Album: Katze"
+      ]
+     }
+    },
+    {
+     "takt": 129.28,
+     "bild": "hoch_24_wirklich_loeschen.png"
+    },
+    {
+     "takt": 130.93,
+     "bild": "hoch_25_slot_leer.png"
+    },
+    {
+     "takt": 160.95,
+     "eingabe": "ABBRUCH",
+     "fehler": "TimeoutError('Page.fill: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#start .slot input[data-i=\\\\\"0\\\\\"]\")\\n')",
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 231,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 4,
+      "tut": null,
+      "modal": "🗑️",
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 162.43,
+     "bild": "hoch_26_abbruch.png"
+    },
+    {
+     "takt": 162.45,
+     "ereignisse": [
+      {
+       "t": 107.269,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 17
+      },
+      {
+       "t": 109.651,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 109.652,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 17
+      },
+      {
+       "t": 113.117,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 18
+      },
+      {
+       "t": 113.148,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 14
+      },
+      {
+       "t": 123.824,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 123.828,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 2
+      },
+      {
+       "t": 127.072,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 127.074,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 3
+      },
+      {
+       "t": 130.39,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 130.392,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 4
+      }
+     ]
+    },
+    {
+     "takt": 162.47,
+     "ende": true,
+     "fehler": [],
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 231,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 4,
+      "tut": null,
+      "modal": "🗑️",
+      "hud": null,
+      "toasts": []
+     }
+    }
+   ]
+  },
+  "quer": {
+   "sek": 168,
+   "abbruch": "TimeoutError('Page.fill: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#start .slot input[data-i=\\\\\"0\\\\\"]\")\\n')",
+   "fehler": [],
+   "spur": [
+    {
+     "takt": 0.0,
+     "eingabe": "Hotel offen",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 1.63,
+     "bild": "quer_01_start.png"
+    },
+    {
+     "takt": 1.64,
+     "eingabe": "Autopilot an (Routine im Zeitraffer)",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": [
+       "📖Neu im Album: Schwein"
+      ]
+     }
+    },
+    {
+     "takt": 1.65,
+     "ereignisse": [
+      {
+       "t": 3.013,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 3.019,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      }
+     ]
+    },
+    {
+     "takt": 2.87,
+     "ereignisse": [
+      {
+       "t": 4.3,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 4.309,
+       "ev": "floor",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 4.05,
+     "bild": "quer_02_floora.png"
+    },
+    {
+     "takt": 5.67,
+     "bild": "quer_03_floorb.png"
+    },
+    {
+     "takt": 7.38,
+     "ereignisse": [
+      {
+       "t": 5.627,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 8.557,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 8.558,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 2
+      }
+     ]
+    },
+    {
+     "takt": 8.59,
+     "ereignisse": [
+      {
+       "t": 10.991,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 10.991,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 2
+      }
+     ]
+    },
+    {
+     "takt": 12.21,
+     "ereignisse": [
+      {
+       "t": 14.035,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 14.036,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 3
+      }
+     ]
+    },
+    {
+     "takt": 15.81,
+     "ereignisse": [
+      {
+       "t": 17.743,
+       "ev": "rating",
+       "hearts": 2,
+       "coins": 28,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 17.925,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 17.925,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 3
+      },
+      {
+       "t": 17.932,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2A"
+      },
+      {
+       "t": 17.937,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2A"
+      }
+     ]
+    },
+    {
+     "takt": 17.02,
+     "ereignisse": [
+      {
+       "t": 18.753,
+       "ev": "sparschwein",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 18.951,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 18.952,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 4
+      }
+     ]
+    },
+    {
+     "takt": 20.64,
+     "ereignisse": [
+      {
+       "t": 22.276,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 2
+      },
+      {
+       "t": 22.28,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 22.28,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 4
+      },
+      {
+       "t": 22.289,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2B"
+      }
+     ]
+    },
+    {
+     "takt": 21.85,
+     "ereignisse": [
+      {
+       "t": 23.936,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 5
+      }
+     ]
+    },
+    {
+     "takt": 24.26,
+     "ereignisse": [
+      {
+       "t": 26.404,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2B"
+      },
+      {
+       "t": 26.404,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 5
+      }
+     ]
+    },
+    {
+     "takt": 26.68,
+     "ereignisse": [
+      {
+       "t": 28.239,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 3
+      },
+      {
+       "t": 28.245,
+       "ev": "star",
+       "hearts": null,
+       "coins": null,
+       "stars": 1,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 27.51,
+     "bild": "quer_04_stara.png"
+    },
+    {
+     "takt": 29.1,
+     "bild": "quer_05_starb.png"
+    },
+    {
+     "takt": 30.84,
+     "bild": "quer_06_fenster.png"
+    },
+    {
+     "takt": 31.71,
+     "eingabe": "Fenster zu",
+     "ziel": "👍Super!",
+     "xy": [
+      458,
+      292
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 127,
+      "stars": 1,
+      "hearts": 17,
+      "floors": 2,
+      "happy": 3,
+      "served": 4,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "127",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 33.47,
+     "ereignisse": [
+      {
+       "t": 29.585,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 6
+      },
+      {
+       "t": 31.795,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 31.797,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 6
+      },
+      {
+       "t": 33.098,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 4
+      },
+      {
+       "t": 33.707,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 7
+      }
+     ]
+    },
+    {
+     "takt": 34.68,
+     "ereignisse": [
+      {
+       "t": 35.991,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 7
+      }
+     ]
+    },
+    {
+     "takt": 35.88,
+     "ereignisse": [
+      {
+       "t": 38.28,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 5
+      },
+      {
+       "t": 38.29,
+       "ev": "ausflugGebaut",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 37.26,
+     "bild": "quer_07_ausflugGebauta.png"
+    },
+    {
+     "takt": 39.5,
+     "bild": "quer_08_ausflugGebautb.png"
+    },
+    {
+     "takt": 41.12,
+     "eingabe": "tippe Ausflug",
+     "ziel": "🧺Ausflug",
+     "xy": [
+      875,
+      164
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": "🧺 Blumenpicknick",
+      "hud": {
+       "coins": "43",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 42.24,
+     "eingabe": "tippe Mitmachen",
+     "ziel": "▶️Mitmachen!",
+     "xy": [
+      264,
+      232
+     ],
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 45.98,
+     "bild": "quer_09_ausflug_start.png"
+    },
+    {
+     "takt": 46.01,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 46.68,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 47.39,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 49.21,
+     "bild": "quer_10_ausflug_tippen.png"
+    },
+    {
+     "takt": 49.21,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 49.86,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 50.55,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 51.26,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 53.12,
+     "bild": "quer_11_ausflug_tippen.png"
+    },
+    {
+     "takt": 53.13,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 53.84,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 54.55,
+     "eingabe": "tippe Schmetterling/Leckerei",
+     "trip": {
+      "got": 0,
+      "open": 0,
+      "treatsMitte": 0
+     },
+     "zustand": {
+      "mode": "trip",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 57.8,
+     "bild": "quer_12_ausflug_endea.png"
+    },
+    {
+     "takt": 59.85,
+     "bild": "quer_13_ausflug_endeb.png"
+    },
+    {
+     "takt": 61.1,
+     "eingabe": "tippe Zum Hotel",
+     "ziel": "🏨Zum Hotel",
+     "xy": [
+      458,
+      286
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "43",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 62.81,
+     "eingabe": "zurück im Hotel",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 43,
+      "stars": 1,
+      "hearts": 22,
+      "floors": 2,
+      "happy": 4,
+      "served": 5,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "43",
+       "stars": "⭐☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 64.03,
+     "ereignisse": [
+      {
+       "t": 38.739,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 8
+      },
+      {
+       "t": 41.193,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2B"
+      },
+      {
+       "t": 41.198,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "2B"
+      },
+      {
+       "t": 41.199,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 8
+      }
+     ]
+    },
+    {
+     "takt": 65.26,
+     "ereignisse": [
+      {
+       "t": 66.937,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 6
+      },
+      {
+       "t": 67.595,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 67.611,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 9
+      }
+     ]
+    },
+    {
+     "takt": 67.67,
+     "ereignisse": [
+      {
+       "t": 69.906,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 69.906,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 9
+      }
+     ]
+    },
+    {
+     "takt": 68.87,
+     "ereignisse": [
+      {
+       "t": 70.973,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 7
+      },
+      {
+       "t": 70.977,
+       "ev": "star",
+       "hearts": null,
+       "coins": null,
+       "stars": 2,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 70.19,
+     "bild": "quer_14_stara.png"
+    },
+    {
+     "takt": 71.72,
+     "bild": "quer_15_starb.png"
+    },
+    {
+     "takt": 72.87,
+     "eingabe": "Fenster zu",
+     "ziel": "👍Super!",
+     "xy": [
+      458,
+      276
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 132,
+      "stars": 2,
+      "hearts": 32,
+      "floors": 2,
+      "happy": 6,
+      "served": 7,
+      "stuck": 0,
+      "guests": 3,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "132",
+       "stars": "⭐⭐☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 74.58,
+     "ereignisse": [
+      {
+       "t": 73.275,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 10
+      },
+      {
+       "t": 75.443,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1B"
+      },
+      {
+       "t": 75.444,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 10
+      },
+      {
+       "t": 76.093,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 8
+      }
+     ]
+    },
+    {
+     "takt": 75.76,
+     "ereignisse": [
+      {
+       "t": 77.79,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 11
+      }
+     ]
+    },
+    {
+     "takt": 78.16,
+     "ereignisse": [
+      {
+       "t": 80.054,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 11
+      },
+      {
+       "t": 80.073,
+       "ev": "floor",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      }
+     ]
+    },
+    {
+     "takt": 79.75,
+     "bild": "quer_16_floora.png"
+    },
+    {
+     "takt": 81.59,
+     "bild": "quer_17_floorb.png"
+    },
+    {
+     "takt": 83.3,
+     "ereignisse": [
+      {
+       "t": 80.895,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 9
+      },
+      {
+       "t": 80.932,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3A"
+      },
+      {
+       "t": 80.934,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3A"
+      },
+      {
+       "t": 81.38,
+       "ev": "sparschwein",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 83.462,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 12
+      },
+      {
+       "t": 85.639,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 12
+      }
+     ]
+    },
+    {
+     "takt": 84.51,
+     "ereignisse": [
+      {
+       "t": 86.901,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 13
+      }
+     ]
+    },
+    {
+     "takt": 88.06,
+     "ereignisse": [
+      {
+       "t": 90.125,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 10
+      },
+      {
+       "t": 90.326,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 13
+      },
+      {
+       "t": 90.353,
+       "ev": "room",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3B"
+      }
+     ]
+    },
+    {
+     "takt": 90.47,
+     "ereignisse": [
+      {
+       "t": 91.837,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 14
+      }
+     ]
+    },
+    {
+     "takt": 92.87,
+     "ereignisse": [
+      {
+       "t": 94.235,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "3B"
+      },
+      {
+       "t": 94.235,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 14
+      }
+     ]
+    },
+    {
+     "takt": 95.31,
+     "ereignisse": [
+      {
+       "t": 97.194,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 15
+      }
+     ]
+    },
+    {
+     "takt": 97.03,
+     "ereignisse": [
+      {
+       "t": 98.772,
+       "ev": "rating",
+       "hearts": 4,
+       "coins": 42,
+       "stars": null,
+       "id": 12
+      }
+     ]
+    },
+    {
+     "takt": 98.41,
+     "ereignisse": [
+      {
+       "t": 99.598,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 15
+      },
+      {
+       "t": 99.909,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 11
+      }
+     ]
+    },
+    {
+     "takt": 100.05,
+     "ereignisse": [
+      {
+       "t": 101.078,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 16
+      }
+     ]
+    },
+    {
+     "takt": 101.78,
+     "ereignisse": [
+      {
+       "t": 103.244,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 16
+      }
+     ]
+    },
+    {
+     "takt": 104.64,
+     "ereignisse": [
+      {
+       "t": 105.639,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 17
+      }
+     ]
+    },
+    {
+     "takt": 108.57,
+     "ereignisse": [
+      {
+       "t": 110.056,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 18
+      }
+     ]
+    },
+    {
+     "takt": 109.77,
+     "ereignisse": [
+      {
+       "t": 112.098,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 13
+      },
+      {
+       "t": 112.105,
+       "ev": "star",
+       "hearts": null,
+       "coins": null,
+       "stars": 3,
+       "id": null
+      },
+      {
+       "t": 112.107,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 17
+      }
+     ]
+    },
+    {
+     "takt": 111.19,
+     "bild": "quer_18_stara.png"
+    },
+    {
+     "takt": 112.43,
+     "bild": "quer_19_starb.png"
+    },
+    {
+     "takt": 113.86,
+     "bild": "quer_20_mond_freia.png"
+    },
+    {
+     "takt": 115.87,
+     "bild": "quer_21_mond_freib.png"
+    },
+    {
+     "takt": 117.05,
+     "eingabe": "tippe Hinfliegen (Mond)",
+     "ziel": "🚀Hinfliegen",
+     "xy": [
+      264,
+      263
+     ],
+     "zustand": {
+      "mode": "loading",
+      "world": "mond",
+      "coins": 14,
+      "stars": 3,
+      "hearts": 71,
+      "floors": 4,
+      "happy": 14,
+      "served": 15,
+      "stuck": 0,
+      "guests": 6,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "14",
+       "stars": "⭐⭐⭐☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 121.1,
+     "bild": "quer_22_mondhotela.png"
+    },
+    {
+     "takt": 123.86,
+     "bild": "quer_23_mondhotelb.png"
+    },
+    {
+     "takt": 125.4,
+     "eingabe": "tippe Menü",
+     "ziel": "☰",
+     "xy": [
+      34,
+      34
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "mond",
+      "coins": 14,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 2,
+      "queue": 2,
+      "tut": null,
+      "modal": "☰ Menü",
+      "hud": {
+       "coins": "14",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": [
+       "📖Neu im Album: Panda"
+      ]
+     }
+    },
+    {
+     "takt": 127.18,
+     "bild": "quer_24_menu.png"
+    },
+    {
+     "takt": 127.97,
+     "eingabe": "tippe Spielstand wechseln",
+     "ziel": "👧Spielstand wechseln",
+     "xy": [
+      458,
+      229
+     ],
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 14,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 3,
+      "queue": 3,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": [
+       "📖Neu im Album: Hund"
+      ]
+     }
+    },
+    {
+     "takt": 130.17,
+     "bild": "quer_25_start_mit_stand.png"
+    },
+    {
+     "takt": 130.96,
+     "eingabe": "tippe Neu anfangen",
+     "ziel": "🗑️Neu anfangen",
+     "xy": [
+      206,
+      367
+     ],
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 14,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 3,
+      "queue": 3,
+      "tut": null,
+      "modal": "🗑️",
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 132.95,
+     "bild": "quer_26_wirklich_loeschen.png"
+    },
+    {
+     "takt": 134.64,
+     "bild": "quer_27_slot_leer.png"
+    },
+    {
+     "takt": 164.69,
+     "eingabe": "ABBRUCH",
+     "fehler": "TimeoutError('Page.fill: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for locator(\"#start .slot input[data-i=\\\\\"0\\\\\"]\")\\n')",
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 14,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 4,
+      "tut": null,
+      "modal": "🗑️",
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 165.62,
+     "bild": "quer_28_abbruch.png"
+    },
+    {
+     "takt": 165.63,
+     "ereignisse": [
+      {
+       "t": 112.923,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 14
+      },
+      {
+       "t": 112.952,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 18
+      },
+      {
+       "t": 113.509,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 19
+      },
+      {
+       "t": 117.111,
+       "ev": "rating",
+       "hearts": 5,
+       "coins": 49,
+       "stars": null,
+       "id": 15
+      },
+      {
+       "t": 117.115,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      },
+      {
+       "t": 117.115,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 19
+      },
+      {
+       "t": 117.129,
+       "ev": "floor",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 118.004,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 20
+      },
+      {
+       "t": 121.363,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 121.38,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 126.495,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 126.501,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 2
+      },
+      {
+       "t": 130.05,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 130.051,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 3
+      },
+      {
+       "t": 133.733,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 133.734,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 4
+      }
+     ]
+    },
+    {
+     "takt": 165.64,
+     "ende": true,
+     "fehler": [],
+     "zustand": {
+      "mode": "menu",
+      "world": "mond",
+      "coins": 14,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 4,
+      "queue": 4,
+      "tut": null,
+      "modal": "🗑️",
+      "hud": null,
+      "toasts": []
+     }
+    }
+   ]
+  }
+ }
+}

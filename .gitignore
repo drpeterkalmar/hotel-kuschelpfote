@@ -5,3 +5,8 @@ tests/perf/*.tmp
 __pycache__/
 .DS_Store
 *.log
+
+# Spielspaß-Prüfung: Rohbilder nur lokal, ins Repo kommen Spuren + Richter-Bögen (JPEG)
+tests/spass/shots/**/*.png
+tests/spass/shots/g1_neu_versuch1/
+tests/spass/shots/g2_neu/

@@ -37,6 +37,13 @@ Handy zuerst (hoch und quer), läuft auch am Computer. Spielen: **https://drpete
 | `?ton=0` | Ton aus |
 | `?slot=0&name=Test` | Spielstand direkt öffnen (für Tests) |
 | `?nosw` | ohne Service-Worker (Entwicklung) |
+| `?startfrage=0` | alt: „Neu anfangen?“-Frage unsichtbar hinter dem Startbildschirm (Spielspaß-Prüfung 28.11.) |
+| `?hudkurz=0` | alt: Weltname oben rechts auch hochkant ausgeschrieben (wurde abgeschnitten) |
+| `?kamerazurueck=0` | alt: nach „Fertig“ beim Einrichten bleibt die Kamera beim Zimmer (Hotel halb aus dem Bild) |
+| `?wunschreiter=0` | alt: Katalog öffnet immer auf „Schlafen“, Reiter ohne grüne Wunsch-Markierung |
+| `?blasenversatz=0` | alt: Wunschblasen dicht stehender Gäste übereinander |
+| `?wandabstand=0` | alt: Gäste ragen im Zimmer halb in die Wand |
+| `?vollhinweis=0` | alt: „Alle Zimmer voll“ sagt immer „Schlafzimmer bauen“, auch wenn nur ein Anbau hilft |
 
 Beispiel: `…/hotel-kuschelpfote/?alles=1&welt=mond`
 
@@ -78,6 +85,8 @@ python3 tests/trip_shots.py      # Ausflüge + Burst-Fotos vom Mondsprung (Flugz
 python3 tests/vision_shots.py    # Bilder für die Optik-Prüfung
 python3 tests/perf_gate.py --szenen tests/perf_szenen.json --stand X   # Mess-Gate Mittelklasse-Android
 python3 tests/test_pwa.py [URL]  # Service-Worker, Version, offline
+python3 tests/spass/spieler.py g1 g2 g3 [--tag neu] [--live]   # Spielspaß-Prüfung: Skript-Spieler, Spuren + Bilder (tests/spass/)
+python3 tests/spass/richter_mappe.py g1 …                       # Bildbögen + Spur für den getrennten Vision-Richter
 ```
 
 ## Credits & Lizenzen

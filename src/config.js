@@ -16,6 +16,14 @@ export const CFG = {
   g: 9.81,
   ton: Q.get('ton') !== '0',
   tutorial: Q.get('tutorial') !== '0',
+  // Spielspaß-Prüfung 28.11. (Reparaturen Mechanik/Lesbarkeit, je ?name=0 = alter Stand):
+  startfrage: Q.get('startfrage') !== '0',        // „Neu anfangen?“-Frage liegt über dem Startbildschirm (vorher unsichtbar dahinter)
+  hudkurz: Q.get('hudkurz') !== '0',              // Handy hoch: Welt-Anzeige oben nur als Symbol (vorher Name abgeschnitten)
+  kamerazurueck: Q.get('kamerazurueck') !== '0',  // nach „Fertig“ beim Einrichten zurück zur Ansicht von vorher (vorher Hotel halb aus dem Bild)
+  wunschreiter: Q.get('wunschreiter') !== '0',    // Katalog-Reiter mit gewünschten Möbeln grün markiert + öffnet dort
+  blasenversatz: Q.get('blasenversatz') !== '0',  // Wunschblasen dicht stehender Gäste versetzt statt übereinander
+  wandabstand: Q.get('wandabstand') !== '0',      // Gäste ragen im Zimmer nicht mehr halb in die Wand (nur Darstellung)
+  vollhinweis: Q.get('vollhinweis') !== '0',      // „Alle Zimmer voll“ nennt den passenden Weg (Zimmer / Bett / Anbau) statt immer „Schlafzimmer bauen“
 };
 
 export const BAL = {

@@ -45,7 +45,8 @@ export class Screens {
         st.classList.add('hidden'); this.tap();
         app.enterSlot(i, { name, avatar: chosen[i] });
       }));
-      st.querySelectorAll('.del').forEach((b) => (b.onclick = () => this.confirm('🗑️', `Spielstand von ${esc(slots[+b.dataset.i].name)} löschen und neu anfangen?`, () => { deleteSlot(+b.dataset.i); slots[+b.dataset.i] = null; render(); })));
+      st.querySelectorAll('.del').forEach((b) => (b.onclick = () => { this.confirm('🗑️', `Spielstand von ${esc(slots[+b.dataset.i].name)} löschen und neu anfangen?`, () => { deleteSlot(+b.dataset.i); slots[+b.dataset.i] = null; render(); });
+        if (CFG.startfrage) $('modal').classList.add('ueberStart'); }));
     };
     render();
   }
@@ -69,7 +70,8 @@ export class Screens {
     $('starRow').textContent = '⭐'.repeat(h.stars) + '☆'.repeat(Math.max(0, 5 - h.stars));
     const th = BAL.sterneHerzen, lo = h.stars ? th[h.stars - 1] : 0, hi = th[h.stars] ?? th[th.length - 1];
     $('starBar').firstElementChild.style.width = (h.stars >= th.length ? 100 : Math.round((h.hearts - lo) / (hi - lo) * 100)) + '%';
-    $('worldName').textContent = app.world.icon + ' ' + app.world.name;
+    if (CFG.hudkurz) $('worldName').innerHTML = `<span>${app.world.icon}</span><span class="wn">${app.world.name}</span>`;
+    else $('worldName').textContent = app.world.icon + ' ' + app.world.name;
     const fb = $('bFloor'); const can = canBuildFloor(h) && h.floors.length < BAL.maxEtagen;
     fb.innerHTML = can ? `<span>🏗️</span><small>🪙${floorPrice(h)}</small>` : `<span>🏗️</span><small>🔒</small>`;
     $('bTrip').innerHTML = `<span>${app.world.ausflug.icon}</span><small>${h.ausflug ? 'Ausflug' : '🪙' + app.world.ausflug.preis}</small>`;
@@ -81,7 +83,8 @@ export class Screens {
   }
   modal(html, onClose) {
     const m = $('modal'); m.classList.remove('hidden'); const c = m.querySelector('.card'); c.innerHTML = html;
-    const close = () => { m.classList.add('hidden'); c.innerHTML = ''; onClose && onClose(); };
+    m.classList.remove('ueberStart');
+    const close = () => { m.classList.add('hidden'); m.classList.remove('ueberStart'); c.innerHTML = ''; onClose && onClose(); };
     const t0 = performance.now();   // Geister-Klick des öffnenden Fingertipps nicht als Daneben-Tippen werten
     m.onclick = (e) => { if (e.target === m && performance.now() - t0 > 400) close(); };
     if (!m._guard) { m._guard = true; m.addEventListener('click', (e) => { if (performance.now() - m._t0 < 380) { e.stopPropagation(); e.preventDefault(); } }, true); }

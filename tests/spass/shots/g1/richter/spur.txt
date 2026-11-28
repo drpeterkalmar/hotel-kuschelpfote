@@ -1,0 +1,84 @@
+Gruppe g1, Seed 7, Regler ''
+Bild-Index:
+#1 = hoch_01_start.png
+#2 = hoch_02_anleitung1.png
+#3 = hoch_03_gast_da.png
+#4 = hoch_04_zimmer_herz.png
+#5 = hoch_05_gast_laeufta.png
+#6 = hoch_06_gast_laeuftb.png
+#7 = hoch_07_einrichten.png
+#8 = hoch_08_moebel_hina.png
+#9 = hoch_09_moebel_hinb.png
+#10 = hoch_10_anleitung_ende.png
+#11 = hoch_11_nach_60s.png
+#12 = quer_01_start.png
+#13 = quer_02_anleitung1.png
+#14 = quer_03_gast_da.png
+#15 = quer_04_zimmer_herz.png
+#16 = quer_05_gast_laeufta.png
+#17 = quer_06_gast_laeuftb.png
+#18 = quer_07_einrichten.png
+#19 = quer_08_moebel_hina.png
+#20 = quer_09_moebel_hinb.png
+#21 = quer_10_anleitung_ende.png
+#22 = quer_11_nach_60s.png
+
+Spur (Takt s | Eingabe | Ziel | Zustand: Modus, Münzen, Herzen, Sterne, Anbauten, wartende Gäste, festhängende Gäste, Anleitung, Fenster, Meldungen):
+== hoch (Abbruch: None, Seitenfehler: 0)
+   0.0 | Start |  | menu, 🪙None, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  1.63 | Bild hoch_01_start.png
+   2.0 | Name eintippen Emilia |  | menu, 🪙None, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  4.76 | Tier wählen Katze |  | menu, 🪙None, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  6.01 | Los! | ▶️Los! | loading, 🪙140, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  8.63 | Hotel geladen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Ein Gast ist da! Tippe auf seine Sprechblase., Fenster: None, Meldungen: []
+  9.46 | Bild hoch_02_anleitung1.png
+ 25.14 | Bild hoch_03_gast_da.png
+ 25.85 | tippe Sprechblase | 🍰 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: Jetzt tippe auf ein Zimmer mit ❤️ – dort schläft der Gast., Fenster: None, Meldungen: []
+ 28.36 | Bild hoch_04_zimmer_herz.png
+ 29.05 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Tippe auf ein Zimmer, um es einzurichten., Fenster: None, Meldungen: []
+ 31.18 | Bild hoch_05_gast_laeufta.png
+ 33.25 | Bild hoch_06_gast_laeuftb.png
+ 34.97 | tippe Zimmer 1A |  | furnish, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das , Fenster: None, Meldungen: []
+ 36.69 | Einrichten offen |  | furnish, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das , Fenster: None, Meldungen: []
+ 38.92 | Bild hoch_07_einrichten.png
+ 39.67 | tippe Möbel | 🗄️Nachttisch🎁 gratis | furnish, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Fertig? Tippe auf ✔️. Erfüllte Wünsche bringen Herzen ❤️ und, Fenster: None, Meldungen: ['🎁Geschenkt! Dieses Möbel kostet nichts.']
+ 41.93 | Bild hoch_08_moebel_hina.png
+ 43.39 | Bild hoch_09_moebel_hinb.png
+ 44.59 | tippe Fertig | ✔️Fertig | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Mit Münzen baust du das Hotel weiter an. Herzen bringen Ster, Fenster: None, Meldungen: []
+ 47.61 | Bild hoch_10_anleitung_ende.png
+ 47.63 | Ereignisse: album, arrive, checkin, geschenk, placed, album, arrive
+ 48.48 | Anleitung OK | 👍 OK | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Küken']
+ 50.94 | tippe Sprechblase | 🎵 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+ 54.08 | tippe Sprechblase | 🎵 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 57.07 | tippe Sprechblase | 🎵 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+ 59.85 | tippe Sprechblase | 🎵 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 62.15 | 60 s vorbei |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 63.51 | Bild hoch_11_nach_60s.png
+== quer (Abbruch: None, Seitenfehler: 0)
+   0.0 | Start |  | menu, 🪙None, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  1.28 | Bild quer_01_start.png
+  1.41 | Name eintippen Emilia |  | menu, 🪙None, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  2.36 | Tier wählen Katze |  | menu, 🪙None, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  3.52 | Los! | ▶️Los! | loading, 🪙140, ❤️None, ⭐None, 🏗️None, warten 0, hängen None, Anleitung: None, Fenster: None, Meldungen: []
+  5.08 | Hotel geladen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Ein Gast ist da! Tippe auf seine Sprechblase., Fenster: None, Meldungen: []
+  7.01 | Bild quer_02_anleitung1.png
+ 21.16 | Bild quer_03_gast_da.png
+ 21.67 | tippe Sprechblase | 🛋️ | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: Jetzt tippe auf ein Zimmer mit ❤️ – dort schläft der Gast., Fenster: None, Meldungen: []
+ 23.83 | Bild quer_04_zimmer_herz.png
+ 24.42 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Tippe auf ein Zimmer, um es einzurichten., Fenster: None, Meldungen: []
+ 26.22 | Bild quer_05_gast_laeufta.png
+ 28.59 | Bild quer_06_gast_laeuftb.png
+ 30.02 | tippe Zimmer 1A |  | furnish, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das , Fenster: None, Meldungen: []
+ 31.63 | Einrichten offen |  | furnish, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das , Fenster: None, Meldungen: []
+ 33.46 | Bild quer_07_einrichten.png
+ 34.35 | tippe Möbel | 🗄️Nachttisch🎁 gratis | furnish, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Fertig? Tippe auf ✔️. Erfüllte Wünsche bringen Herzen ❤️ und, Fenster: None, Meldungen: ['🎁Geschenkt! Dieses Möbel kostet nichts.']
+ 35.91 | Bild quer_08_moebel_hina.png
+ 38.09 | Bild quer_09_moebel_hinb.png
+ 39.29 | tippe Fertig | ✔️Fertig | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: Mit Münzen baust du das Hotel weiter an. Herzen bringen Ster, Fenster: None, Meldungen: []
+ 42.16 | Bild quer_10_anleitung_ende.png
+ 42.18 | Ereignisse: album, arrive, checkin, geschenk, placed
+ 42.88 | Anleitung OK | 👍 OK | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 60.12 | Ereignisse: arrive
+ 60.66 | tippe Sprechblase | 🌸 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+ 63.03 | 60 s vorbei |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+ 64.68 | Bild quer_11_nach_60s.png

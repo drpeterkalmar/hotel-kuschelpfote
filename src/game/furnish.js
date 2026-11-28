@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { CFG } from '../config.js';
 import { ITEM, ITEMS, CATS, PALETTE, CELL, FS, footprint, tintable, WISHES, ROOM_TYPES } from '../core/catalog.js';
-import { canPlace, findSpot, getRoom, parseRoomId, itemAvailable } from '../core/hotel.js';
+import { canPlace, findSpot, getRoom, parseRoomId, itemAvailable, isGuestRoom } from '../core/hotel.js';
 import { RW, RD, FH, roomX0, reservedCells, cellCenter, ROOM_W, ROOM_D, roomZ0, wingY, wingZc, wingLevel } from '../core/layout.js';
 import { PropLayer, makePropMaterial } from '../gfx/batch.js';
 import { WALLPAPERS, DEFAULT_WALL } from '../gfx/atlas.js';
@@ -32,11 +32,13 @@ export class Furnish {
     const app = this.app; if (app.mode !== 'hotel') return;
     const { floor, side } = parseRoomId(id);
     this.roomId = id; this.floor = floor; this.side = side; this.undo = []; this.sel = null; this.drag = null;
+    const h0 = app.camCtl.h; this.camVorher = { tx: h0.tx, tz: h0.tz, ty: h0.ty, tdist: h0.tdist };
     app.mode = 'furnish'; app.overlay.selected = null;
     $('furnish').classList.remove('hidden'); $('hud').classList.add('hidden'); $('bar').classList.add('hidden'); $('camBtns').classList.add('hidden'); $('fSel').classList.add('hidden');
     const r = this.room;
     $('fTitle').textContent = (ROOM_TYPES[r.type]?.icon || '') + ' ' + (ROOM_TYPES[r.type]?.name || 'Zimmer');
     this.tab = { schlaf: 'schlafen', restaurant: 'essen', spa: 'bad', spiel: 'spiel' }[r.type] || 'schlafen';
+    if (CFG.wunschreiter && (r.type !== 'schlaf' || isGuestRoom(r))) { const wt = this.wantTabs(); if (wt.size && !wt.has(this.tab)) this.tab = CATS.find((c) => wt.has(c.id)).id; }
     app.hotelView.showUpTo(wingLevel(floor));
     app.dirtyFurniture = true; app.shadowDirty = 2;
     this.buildGrid();
@@ -49,7 +51,9 @@ export class Furnish {
     this.cancelDrag(); this.sel = null;
     app.mode = 'hotel'; $('furnish').classList.add('hidden'); app.screens.showHud();
     app.hotelView.showUpTo(app.level ?? 99); app.camCtl.focusHotel();
-    app.camCtl.h.tdist = Math.max(app.camCtl.h.dist * 1.7, 20); app.camCtl.clamp();
+    if (CFG.kamerazurueck && this.camVorher) { const h = app.camCtl.h, v = this.camVorher; h.tx = v.tx; h.tz = v.tz; h.ty = v.ty; h.tdist = Math.max(v.tdist, 20); }
+    else app.camCtl.h.tdist = Math.max(app.camCtl.h.dist * 1.7, 20);
+    app.camCtl.clamp();
     if (this.grid) { this.grid.parent.remove(this.grid); this.grid = null; }
     if (this.foot) this.foot.visible = false;
     this.roomId = null; app.dirtyFurniture = true; app.shadowDirty = 2; app.save();
@@ -90,9 +94,15 @@ export class Furnish {
     for (const g of sim.guests) if (g.state === 'queue' || g.room === this.roomId) for (const w of g.wishes) if (WISHES[w].need) tags.add(WISHES[w].need);
     return tags;
   }
+  // Reiter, in denen ein freigeschaltetes Wunsch-Möbel liegt (grün markiert)
+  wantTabs() {
+    const app = this.app, want = this.wanted(), out = new Set();
+    for (const it of ITEMS) if ((!it.welt || it.welt === app.world.id) && it.tags.some((t) => want.has(t)) && itemAvailable(app.sim.hotel, it.id, app.world.id)) out.add(it.cat);
+    return out;
+  }
   renderList() {
-    const app = this.app, h = app.sim.hotel, want = this.wanted();
-    $('cTabs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === this.tab));
+    const app = this.app, h = app.sim.hotel, want = this.wanted(), wt = CFG.wunschreiter ? this.wantTabs() : new Set();
+    $('cTabs').querySelectorAll('button').forEach((b) => { b.classList.toggle('on', b.dataset.t === this.tab); b.classList.toggle('want', wt.has(b.dataset.t)); });
     const items = ITEMS.filter((it) => it.cat === this.tab && (!it.welt || it.welt === app.world.id));
     items.sort((a, b) => a.stars - b.stars || a.price - b.price);
     const L = $('cList');

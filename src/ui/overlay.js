@@ -1,6 +1,7 @@
 // HTML-Ebene über dem 3D: Wunsch-Sprechblasen der wartenden Gäste, Zimmer-Marken (Herz-Vorschau beim Zuweisen,
 // „Zimmer bauen", „Bett fehlt"), „+ Etage"-Knopf über dem Dach, Ausflug-Marke, Wertungen beim Abreisen.
 import * as THREE from 'three';
+import { CFG } from '../config.js';
 import { WISHES, ROOM_TYPES } from '../core/catalog.js';
 import { allRooms, isGuestRoom, floorPrice, canBuildFloor, starsForFloor, wishMet, getRoom } from '../core/hotel.js';
 import { cellCenter, FH, HALF_W, corrPoint, wingLevel } from '../core/layout.js';
@@ -48,6 +49,7 @@ export class Overlay {
       const sel = this.selected !== null ? sim.guests.find((g) => g.id === this.selected && (g.state === 'queue' || g.state === 'toQueue')) : null;
       if (!sel) this.selected = null;
       // Sprechblasen
+      const bubs = [];
       for (const g of sim.guests) {
         if (!(g.state === 'queue' || g.state === 'toQueue')) continue;
         const v = app.guestVis.get(g.id); const pos = v ? { x: v.x, y: v.y, z: v.z } : g.pos;
@@ -56,7 +58,15 @@ export class Overlay {
         const icons = g.wishes.map((w) => `<span class="w">${WISHES[w].icon}</span>`).join('');
         const e = this.el('g' + g.id, 'bub' + (this.selected === g.id ? ' sel' : ''), icons, () => this.selectGuest(g.id));
         e._dragStart = (ev) => this.startBubbleDrag(e, g, ev);
-        if (!e._drag) this.place(e, p, -4);
+        if (!e._drag) { if (CFG.blasenversatz) bubs.push({ e, p }); else this.place(e, p, -4); }
+      }
+      // Blasen dicht stehender Gäste nicht übereinander: spätere Ankunft rutscht nach oben (Reihenfolge = Ankunft, kein Springen)
+      const done = [];
+      for (const b of bubs) {
+        const w = b.e._w || (b.e._w = b.e.offsetWidth || 60), hh = b.e._h || (b.e._h = b.e.offsetHeight || 50);
+        let dy = -4;
+        for (let k = 0; k < 4; k++) { const y = b.p.y + dy; if (!done.some((o) => Math.abs(o.x - b.p.x) < (o.w + w) / 2 - 6 && Math.abs(o.y - y) < Math.min(o.h, hh) - 6)) break; dy -= hh * 0.8; }
+        this.place(b.e, b.p, dy); done.push({ x: b.p.x, y: b.p.y + dy, w, h: hh });
       }
       // Zimmer-Marken
       const free = new Set(sim.freeGuestRooms().map((r) => r.id));
@@ -100,7 +110,12 @@ export class Overlay {
     this.selected = id; app.sound.sfx('pop');
     const g = app.sim.guests.find((x) => x.id === id);
     app.tutorial.event('select');
-    if (!app.sim.freeGuestRooms().length) app.screens.toast('🛏️', 'Alle Zimmer sind voll – bau ein neues Schlafzimmer!');
+    if (!app.sim.freeGuestRooms().length) {
+      const leer = allRooms(app.sim.hotel).some((r) => !r.room.type), unfertig = allRooms(app.sim.hotel).some((r) => r.room.type === 'schlaf' && !isGuestRoom(r.room));
+      if (!CFG.vollhinweis || leer) app.screens.toast('🛏️', 'Alle Zimmer sind voll – bau ein neues Schlafzimmer!');
+      else if (unfertig) app.screens.toast('🛏️', 'Alle Zimmer sind voll – stell ein Bett ins Zimmer mit 🛏️❓!');
+      else app.screens.toast('🏗️', 'Alle Zimmer sind voll – bau einen Anbau 🏗️!');
+    }
     void g;
   }
   assignTo(roomId) {

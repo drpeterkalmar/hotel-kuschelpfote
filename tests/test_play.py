@@ -33,7 +33,8 @@ with Server() as srv, sync_playwright() as pw:
         check(s.ev("!document.getElementById('tut').classList.contains('hidden')"), 'Tutorial erscheint')
         s.shot(f'tutorial_{dname}', 'play')
         # Gast abwarten, Sprechblase antippen, grüne Zimmer-Marke antippen
-        s.pg.wait_for_selector('#overlay .bub', timeout=30000); time.sleep(0.6)
+        s.pg.wait_for_selector('#overlay .bub', timeout=30000)
+        s.pg.wait_for_function("__game.sim().guests.some(g => g.state === 'queue')", timeout=30000); time.sleep(0.6)   # erst tippen, wenn der Gast steht (wandernde Blase = wackeliger Test)
         s.tap('#overlay .bub')
         check(s.ev("__app.overlay.selected !== null"), 'Gast per Tipp gewählt')
         s.pg.wait_for_selector('#overlay .badge.go', timeout=5000); time.sleep(0.3)
@@ -48,7 +49,7 @@ with Server() as srv, sync_playwright() as pw:
             if s.ev("__app.mode") == 'furnish': break
         check(s.ev("__app.mode") == 'furnish', 'Einrichten per Tipp aufs Zimmer')
         check(s.small_buttons() == [], 'Einrichten: Tippziele ≥ 48 px ' + str(s.small_buttons()[:3]))
-        n0 = s.ev("__game.sim().hotel.floors[0].rooms[0].furniture.length"); c0 = s.ev("__app.slot.coins")
+        n0 = s.ev("__game.sim().hotel.floors[0].rooms[0].furniture.length"); c0 = s.ev("__app.slot.coins"); g0 = s.ev("__game.sim().geschenk")
         # Möbel aus dem Katalog ins Zimmer ziehen (Deko-Reiter, Topfpflanze)
         s.tap('#cTabs button[data-t="deko"]'); time.sleep(0.3)
         box = s.pg.locator('#cList .item[data-id="pottedPlant"]').bounding_box()
@@ -68,7 +69,8 @@ with Server() as srv, sync_playwright() as pw:
         check(ghost_ok, 'Geist grün beim Ziehen')
         n1 = s.ev("__game.sim().hotel.floors[0].rooms[0].furniture.length")
         check(n1 == n0 + 1, f'Ziehen stellt Möbel hin ({n0}→{n1})')
-        check(s.ev("__app.slot.coins") < c0, 'Möbel kostet Münzen')
+        if g0 > 0: check(s.ev("__app.slot.coins") == c0 and s.ev("__game.sim().geschenk") == g0 - 1, 'erstes Möbel geschenkt (Peter 28.10.)')
+        else: check(s.ev("__app.slot.coins") < c0, 'Möbel kostet Münzen')
         s.shot(f'platziert_{dname}', 'play')
         # Drehen, Farbe (Bett ist färbbar) – erst Bett antippen
         bed = s.ev("(() => { const f = __game.sim().hotel.floors[0].rooms[0].furniture.find(x => x.item === 'bedSingle'); return __game.cellScreen('1A', f.gx + 0.5, f.gz + 1, 0.4); })()")

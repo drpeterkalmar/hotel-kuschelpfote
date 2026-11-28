@@ -1,0 +1,960 @@
+{
+ "gruppe": "g1",
+ "quelle": "http://127.0.0.1:56841/",
+ "seed": 7,
+ "q": "",
+ "geraete": {
+  "hoch": {
+   "sek": 70,
+   "abbruch": null,
+   "fehler": [],
+   "spur": [
+    {
+     "takt": 0.0,
+     "eingabe": "Start",
+     "zustand": {
+      "mode": "menu",
+      "world": null,
+      "coins": null,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 3.11,
+     "bild": "hoch_01_start.png"
+    },
+    {
+     "takt": 3.84,
+     "eingabe": "Name eintippen Emilia",
+     "zustand": {
+      "mode": "menu",
+      "world": null,
+      "coins": null,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 5.5,
+     "eingabe": "Tier wählen Katze",
+     "ziel": "",
+     "xy": [
+      128,
+      216
+     ],
+     "zustand": {
+      "mode": "menu",
+      "world": null,
+      "coins": null,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 6.91,
+     "eingabe": "Los!",
+     "ziel": "▶️Los!",
+     "xy": [
+      206,
+      330
+     ],
+     "zustand": {
+      "mode": "loading",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 8.62,
+     "eingabe": "Hotel geladen",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 0,
+      "queue": 0,
+      "tut": "Ein Gast ist da! Tippe auf seine Sprechblase.",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 9.79,
+     "bild": "hoch_02_anleitung1.png"
+    },
+    {
+     "takt": 24.6,
+     "bild": "hoch_03_gast_da.png"
+    },
+    {
+     "takt": 25.15,
+     "eingabe": "tippe Sprechblase",
+     "ziel": "🥕",
+     "xy": [
+      30,
+      443
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 1,
+      "tut": "Jetzt tippe auf ein Zimmer mit ❤️ – dort schläft der Gast.",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 27.33,
+     "bild": "hoch_04_zimmer_herz.png"
+    },
+    {
+     "takt": 27.84,
+     "eingabe": "tippe Zimmer mit Herz",
+     "ziel": "❤️❤️",
+     "xy": [
+      120,
+      391
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Tippe auf ein Zimmer, um es einzurichten.",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 29.63,
+     "bild": "hoch_05_gast_laeufta.png"
+    },
+    {
+     "takt": 31.62,
+     "bild": "hoch_06_gast_laeuftb.png"
+    },
+    {
+     "takt": 33.32,
+     "eingabe": "tippe Zimmer 1A",
+     "xy": [
+      81,
+      453
+     ],
+     "zustand": {
+      "mode": "furnish",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das ",
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 34.98,
+     "eingabe": "Einrichten offen",
+     "zustand": {
+      "mode": "furnish",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das ",
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 35.98,
+     "bild": "hoch_07_einrichten.png"
+    },
+    {
+     "takt": 36.5,
+     "eingabe": "tippe Wunsch-Möbel",
+     "ziel": "🥕Karotten-Tisch🎁 gratis",
+     "xy": [
+      144,
+      855
+     ],
+     "zustand": {
+      "mode": "furnish",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Fertig? Tippe auf ✔️. Erfüllte Wünsche bringen Herzen ❤️ und",
+      "modal": null,
+      "hud": null,
+      "toasts": [
+       "🎁Geschenkt! Dieses Möbel kostet nichts."
+      ]
+     }
+    },
+    {
+     "takt": 38.33,
+     "bild": "hoch_08_moebel_hina.png"
+    },
+    {
+     "takt": 40.03,
+     "bild": "hoch_09_moebel_hinb.png"
+    },
+    {
+     "takt": 41.19,
+     "eingabe": "tippe Fertig",
+     "ziel": "✔️Fertig",
+     "xy": [
+      372,
+      40
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Mit Münzen baust du das Hotel weiter an. Herzen bringen Ster",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 43.38,
+     "bild": "hoch_10_anleitung_ende.png"
+    },
+    {
+     "takt": 43.39,
+     "ereignisse": [
+      {
+       "t": 24.956,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 24.958,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 33.401,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 42.074,
+       "ev": "geschenk",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 42.075,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      }
+     ]
+    },
+    {
+     "takt": 43.89,
+     "eingabe": "Anleitung OK",
+     "ziel": "👍 OK",
+     "xy": [
+      338,
+      134
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 62.59,
+     "eingabe": "60 s vorbei",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 63.65,
+     "bild": "hoch_11_nach_60s.png"
+    },
+    {
+     "takt": 63.66,
+     "ende": true,
+     "fehler": [],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    }
+   ]
+  },
+  "quer": {
+   "sek": 68,
+   "abbruch": null,
+   "fehler": [],
+   "spur": [
+    {
+     "takt": 0.0,
+     "eingabe": "Start",
+     "zustand": {
+      "mode": "menu",
+      "world": null,
+      "coins": null,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 1.56,
+     "bild": "quer_01_start.png"
+    },
+    {
+     "takt": 1.65,
+     "eingabe": "Name eintippen Emilia",
+     "zustand": {
+      "mode": "menu",
+      "world": null,
+      "coins": null,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 2.36,
+     "eingabe": "Tier wählen Katze",
+     "ziel": "",
+     "xy": [
+      180,
+      291
+     ],
+     "zustand": {
+      "mode": "menu",
+      "world": null,
+      "coins": null,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 3.27,
+     "eingabe": "Los!",
+     "ziel": "▶️Los!",
+     "xy": [
+      206,
+      407
+     ],
+     "zustand": {
+      "mode": "loading",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": null,
+      "hearts": null,
+      "floors": null,
+      "happy": null,
+      "served": null,
+      "stuck": null,
+      "guests": 0,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 4.5,
+     "eingabe": "Hotel geladen",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 0,
+      "queue": 0,
+      "tut": "Ein Gast ist da! Tippe auf seine Sprechblase.",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 6.18,
+     "bild": "quer_02_anleitung1.png"
+    },
+    {
+     "takt": 20.52,
+     "bild": "quer_03_gast_da.png"
+    },
+    {
+     "takt": 21.08,
+     "eingabe": "tippe Sprechblase",
+     "ziel": "🥕",
+     "xy": [
+      45,
+      256
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 1,
+      "tut": "Jetzt tippe auf ein Zimmer mit ❤️ – dort schläft der Gast.",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 23.19,
+     "bild": "quer_04_zimmer_herz.png"
+    },
+    {
+     "takt": 23.92,
+     "eingabe": "tippe Zimmer mit Herz",
+     "ziel": "❤️❤️",
+     "xy": [
+      318,
+      74
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Tippe auf ein Zimmer, um es einzurichten.",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 25.97,
+     "bild": "quer_05_gast_laeufta.png"
+    },
+    {
+     "takt": 28.03,
+     "bild": "quer_06_gast_laeuftb.png"
+    },
+    {
+     "takt": 29.55,
+     "eingabe": "tippe Zimmer 1A",
+     "xy": [
+      258,
+      188
+     ],
+     "zustand": {
+      "mode": "furnish",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das ",
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 31.16,
+     "eingabe": "Einrichten offen",
+     "zustand": {
+      "mode": "furnish",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Zieh ein Möbel aus der Leiste ins Zimmer. Grün = passt! Das ",
+      "modal": null,
+      "hud": null,
+      "toasts": []
+     }
+    },
+    {
+     "takt": 32.56,
+     "bild": "quer_07_einrichten.png"
+    },
+    {
+     "takt": 33.29,
+     "eingabe": "tippe Wunsch-Möbel",
+     "ziel": "🥕Karotten-Tisch🎁 gratis",
+     "xy": [
+      858,
+      124
+     ],
+     "zustand": {
+      "mode": "furnish",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Fertig? Tippe auf ✔️. Erfüllte Wünsche bringen Herzen ❤️ und",
+      "modal": null,
+      "hud": null,
+      "toasts": [
+       "🎁Geschenkt! Dieses Möbel kostet nichts."
+      ]
+     }
+    },
+    {
+     "takt": 35.11,
+     "bild": "quer_08_moebel_hina.png"
+    },
+    {
+     "takt": 36.8,
+     "bild": "quer_09_moebel_hinb.png"
+    },
+    {
+     "takt": 38.08,
+     "eingabe": "tippe Fertig",
+     "ziel": "✔️Fertig",
+     "xy": [
+      875,
+      40
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": "Mit Münzen baust du das Hotel weiter an. Herzen bringen Ster",
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 40.76,
+     "bild": "quer_10_anleitung_ende.png"
+    },
+    {
+     "takt": 40.77,
+     "ereignisse": [
+      {
+       "t": 18.031,
+       "ev": "album",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 18.032,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 25.785,
+       "ev": "checkin",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 1
+      },
+      {
+       "t": 35.129,
+       "ev": "geschenk",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": null
+      },
+      {
+       "t": 35.13,
+       "ev": "placed",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": "1A"
+      }
+     ]
+    },
+    {
+     "takt": 41.47,
+     "eingabe": "Anleitung OK",
+     "ziel": "👍 OK",
+     "xy": [
+      348,
+      317
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 1,
+      "queue": 0,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    },
+    {
+     "takt": 61.77,
+     "ereignisse": [
+      {
+       "t": 63.772,
+       "ev": "arrive",
+       "hearts": null,
+       "coins": null,
+       "stars": null,
+       "id": 2
+      }
+     ]
+    },
+    {
+     "takt": 62.41,
+     "eingabe": "tippe Sprechblase",
+     "ziel": "🧶",
+     "xy": [
+      35,
+      310
+     ],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 2,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": [
+       "🛏️Alle Zimmer sind voll – bau ein neues Schlafzim"
+      ]
+     }
+    },
+    {
+     "takt": 64.7,
+     "eingabe": "60 s vorbei",
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 2,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": [
+       "🛏️Alle Zimmer sind voll – bau ein neues Schlafzim"
+      ]
+     }
+    },
+    {
+     "takt": 66.06,
+     "bild": "quer_11_nach_60s.png"
+    },
+    {
+     "takt": 66.13,
+     "ende": true,
+     "fehler": [],
+     "zustand": {
+      "mode": "hotel",
+      "world": "blumenwiese",
+      "coins": 140,
+      "stars": 0,
+      "hearts": 0,
+      "floors": 1,
+      "happy": 0,
+      "served": 0,
+      "stuck": 0,
+      "guests": 2,
+      "queue": 1,
+      "tut": null,
+      "modal": null,
+      "hud": {
+       "coins": "140",
+       "stars": "☆☆☆☆☆"
+      },
+      "toasts": []
+     }
+    }
+   ]
+  }
+ }
+}

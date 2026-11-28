@@ -1,0 +1,262 @@
+Gruppe g2_neu3, Seed 7, Regler ''
+Bild-Index:
+#1 = hoch_01_start.png
+#2 = hoch_02_zimmer_gebaut.png
+#3 = hoch_03_lauf.png
+#4 = hoch_04_rooma.png
+#5 = hoch_05_roomb.png
+#6 = hoch_06_ratinga.png
+#7 = hoch_07_ratingb.png
+#8 = hoch_08_wunsch_moebela.png
+#9 = hoch_09_wunsch_moebelb.png
+#10 = hoch_10_lauf.png
+#11 = hoch_11_wunsch_moebela.png
+#12 = hoch_12_wunsch_moebelb.png
+#13 = hoch_13_ratinga.png
+#14 = hoch_14_ratingb.png
+#15 = hoch_15_fenster.png
+#16 = hoch_16_wunsch_moebela.png
+#17 = hoch_17_wunsch_moebelb.png
+#18 = hoch_18_lauf.png
+#19 = hoch_19_ratinga.png
+#20 = hoch_20_ratingb.png
+#21 = hoch_21_lauf.png
+#22 = hoch_22_ratinga.png
+#23 = hoch_23_ratingb.png
+#24 = hoch_24_wunsch_moebela.png
+#25 = hoch_25_wunsch_moebelb.png
+#26 = hoch_26_ratinga.png
+#27 = hoch_27_ratingb.png
+#28 = hoch_28_ende.png
+#29 = quer_01_start.png
+#30 = quer_02_zimmer_gebaut.png
+#31 = quer_03_wunsch_moebela.png
+#32 = quer_04_wunsch_moebelb.png
+#33 = quer_05_lauf.png
+#34 = quer_06_rooma.png
+#35 = quer_07_roomb.png
+#36 = quer_08_wunsch_moebela.png
+#37 = quer_09_wunsch_moebelb.png
+#38 = quer_10_anbau.png
+#39 = quer_11_lauf.png
+#40 = quer_12_floora.png
+#41 = quer_13_floorb.png
+#42 = quer_14_zimmer_gebaut.png
+#43 = quer_15_rooma.png
+#44 = quer_16_roomb.png
+#45 = quer_17_fenster.png
+#46 = quer_18_wunsch_moebela.png
+#47 = quer_19_wunsch_moebelb.png
+#48 = quer_20_lauf.png
+#49 = quer_21_wunsch_moebela.png
+#50 = quer_22_wunsch_moebelb.png
+#51 = quer_23_zimmer_gebaut.png
+#52 = quer_24_rooma.png
+#53 = quer_25_roomb.png
+#54 = quer_26_lauf.png
+#55 = quer_27_ratinga.png
+#56 = quer_28_ratingb.png
+#57 = quer_29_ratinga.png
+#58 = quer_30_ratingb.png
+#59 = quer_31_anbau.png
+#60 = quer_32_lauf.png
+#61 = quer_33_ende.png
+
+Spur (Takt s | Eingabe | Ziel | Zustand: Modus, Münzen, Herzen, Sterne, Anbauten, wartende Gäste, festhängende Gäste, Anleitung, Fenster, Meldungen):
+== hoch (Abbruch: None, Seitenfehler: 0)
+   0.0 | Hotel offen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  1.53 | Bild hoch_01_start.png
+  3.52 | Ereignisse: album, arrive
+  6.48 | tippe Sprechblase | 🛁 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  7.69 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  9.18 | Ereignisse: checkin
+ 19.61 | Ereignisse: album, arrive
+ 21.02 | tippe Sprechblase | 🌸 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Kuh', '🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+ 22.69 | tippe ＋ Zimmer | ＋ Zimmer | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: Was soll hier hin?, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+ 24.04 | wähle Schlafzimmer | 🛏️Schlafzimmer🪙 25 | hotel, 🪙115, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 25.57 | Bild hoch_02_zimmer_gebaut.png
+ 26.21 | tippe Zimmer 1A |  | hotel, 🪙115, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.']
+ 28.39 | tippe Zimmer 1A |  | hotel, 🪙115, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🙈Das Zimmer ist schon belegt.']
+ 30.41 | tippe Zimmer 1A |  | hotel, 🪙115, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🙈Das Zimmer ist schon belegt.']
+ 32.64 | tippe Zimmer 1A |  | hotel, 🪙115, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.']
+ 35.55 | Bild hoch_03_lauf.png
+ 36.45 | Ereignisse: room, arrive
+ 37.73 | Bild hoch_04_rooma.png
+  39.4 | Bild hoch_05_roomb.png
+ 40.46 | tippe Sprechblase | 🌸 | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Hase']
+  41.5 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Hase']
+  42.5 | tippe Zimmer 1A |  | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Hase']
+ 44.72 | tippe Zimmer 1A |  | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.']
+ 46.94 | tippe Zimmer 1A |  | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🙈Das Zimmer ist schon belegt.']
+ 49.01 | tippe Zimmer 1A |  | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🙈Das Zimmer ist schon belegt.']
+ 51.59 | Ereignisse: rating(2❤️), album, arrive, checkin
+ 52.59 | Bild hoch_06_ratinga.png
+ 54.23 | Bild hoch_07_ratingb.png
+ 55.49 | tippe Sprechblase | 🛋️ | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Küken']
+ 56.66 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Küken']
+  57.7 | tippe Zimmer 1A |  | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Küken']
+ 59.72 | tippe Zimmer 1A |  | hotel, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 61.96 | tippe Zimmer 1A |  | furnish, 🪙143, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 64.16 | tippe Wunsch-Möbel (grün) | 🥕Karotten-Tisch🪙 14 | furnish, 🪙129, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 66.35 | Bild hoch_08_wunsch_moebela.png
+ 68.03 | Bild hoch_09_wunsch_moebelb.png
+ 69.17 | tippe Fertig | ✔️Fertig | hotel, 🪙129, ❤️2, ⭐0, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 71.71 | Bild hoch_10_lauf.png
+ 72.56 | Ereignisse: album, arrive, checkin, placed, arrive
+ 73.41 | tippe Sprechblase | 🥕 | hotel, 🪙157, ❤️4, ⭐0, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+ 74.59 | tippe Zimmer mit Herz | ❤️❤️❤️❤️❤️ | hotel, 🪙157, ❤️4, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+ 75.65 | tippe Zimmer 1B |  | hotel, 🪙157, ❤️4, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+ 77.92 | tippe Zimmer 1B |  | furnish, 🪙157, ❤️4, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  80.2 | tippe Wunsch-Möbel (grün) | 💺Sessel🪙 9 | furnish, 🪙148, ❤️4, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 81.83 | Bild hoch_11_wunsch_moebela.png
+ 83.27 | Bild hoch_12_wunsch_moebelb.png
+ 84.47 | tippe Fertig | ✔️Fertig | hotel, 🪙148, ❤️4, ⭐0, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 86.53 | Ereignisse: rating(2❤️), checkin, placed, arrive, rating(5❤️), star
+ 87.41 | Bild hoch_13_ratinga.png
+ 88.99 | Bild hoch_14_ratingb.png
+ 90.53 | Bild hoch_15_fenster.png
+ 91.22 | Fenster zu | 👍Super! | hotel, 🪙197, ❤️9, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 92.53 | tippe Sprechblase | 🍰 | hotel, 🪙197, ❤️9, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 93.78 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙197, ❤️9, ⭐1, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 94.83 | tippe Zimmer 1A |  | furnish, 🪙197, ❤️9, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 97.48 | tippe Wunsch-Möbel (grün) | 💺Sessel🪙 9 | furnish, 🪙188, ❤️9, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 99.06 | Bild hoch_16_wunsch_moebela.png
+100.79 | Bild hoch_17_wunsch_moebelb.png
+ 101.7 | tippe Fertig | ✔️Fertig | hotel, 🪙188, ❤️9, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+103.95 | Bild hoch_18_lauf.png
+104.84 | Ereignisse: checkin, arrive, placed, rating(5❤️)
+106.04 | Bild hoch_19_ratinga.png
+ 108.0 | Bild hoch_20_ratingb.png
+108.94 | tippe Sprechblase | 🍽️ | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+110.24 | tippe Zimmer mit Herz | ❤️❤️❤️❤️❤️ | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+111.43 | tippe Zimmer 1B |  | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+113.62 | tippe Zimmer 1B |  | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!', '🙈Das Zimmer ist schon belegt.']
+115.88 | tippe Zimmer 1B |  | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🙈Das Zimmer ist schon belegt.']
+118.07 | tippe Zimmer 1B |  | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+120.45 | Ereignisse: arrive, checkin, arrive
+121.06 | tippe Sprechblase | 🛋️ | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+122.12 | tippe Zimmer 1B |  | hotel, 🪙237, ❤️14, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+124.47 | tippe Zimmer 1B |  | hotel, 🪙265, ❤️16, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+126.66 | tippe Zimmer 1B |  | hotel, 🪙265, ❤️16, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+128.89 | tippe Zimmer 1B |  | hotel, 🪙265, ❤️16, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+131.35 | Bild hoch_21_lauf.png
+132.24 | Ereignisse: rating(2❤️), checkin
+ 133.4 | Bild hoch_22_ratinga.png
+134.96 | Bild hoch_23_ratingb.png
+135.95 | tippe Sprechblase | 🛋️ | hotel, 🪙265, ❤️16, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+137.09 | tippe Zimmer 1A |  | furnish, 🪙265, ❤️16, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+139.39 | tippe Wunsch-Möbel (grün) | 💺Sessel🪙 9 | furnish, 🪙256, ❤️16, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+140.78 | Bild hoch_24_wunsch_moebela.png
+ 142.5 | Bild hoch_25_wunsch_moebelb.png
+143.46 | tippe Fertig | ✔️Fertig | hotel, 🪙256, ❤️16, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+145.37 | Ereignisse: album, arrive, placed, rating(5❤️)
+ 146.5 | Bild hoch_26_ratinga.png
+ 148.3 | Bild hoch_27_ratingb.png
+ 149.5 | tippe Sprechblase | 🛋️ | hotel, 🪙305, ❤️21, ⭐1, 🏗️1, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+150.69 | tippe Zimmer mit Herz | ❤️❤️❤️❤️❤️ | hotel, 🪙305, ❤️21, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+152.09 | Ende Kernschleife |  | hotel, 🪙305, ❤️21, ⭐1, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+153.32 | Bild hoch_28_ende.png
+153.33 | Ereignisse: checkin
+== quer (Abbruch: None, Seitenfehler: 0)
+   0.0 | Hotel offen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  1.66 | Bild quer_01_start.png
+  2.71 | Ereignisse: album, arrive
+  4.27 | tippe Sprechblase | 🛁 | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Schwein']
+  5.34 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Schwein']
+  6.84 | Ereignisse: checkin
+ 17.77 | Ereignisse: arrive
+ 19.32 | tippe Sprechblase | 🍽️ | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 20.71 | tippe ＋ Zimmer | ＋ Zimmer | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: Was soll hier hin?, Meldungen: []
+ 21.79 | wähle Schlafzimmer | 🛏️Schlafzimmer🪙 25 | hotel, 🪙115, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 23.82 | Bild quer_02_zimmer_gebaut.png
+ 24.49 | tippe Zimmer 1A |  | hotel, 🪙115, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 26.82 | tippe Zimmer 1A |  | furnish, 🪙115, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 29.15 | tippe Wunsch-Möbel (grün) | 🍯Honigtopf🪙 12 | furnish, 🪙103, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 31.43 | Bild quer_03_wunsch_moebela.png
+ 33.14 | Bild quer_04_wunsch_moebelb.png
+ 34.43 | tippe Fertig | ✔️Fertig | hotel, 🪙131, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 37.36 | Bild quer_05_lauf.png
+ 38.26 | Ereignisse: room, arrive, placed, rating(2❤️)
+ 39.61 | Bild quer_06_rooma.png
+ 41.63 | Bild quer_07_roomb.png
+ 42.77 | tippe Sprechblase | 🍽️ | hotel, 🪙131, ❤️2, ⭐0, 🏗️1, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 43.82 | tippe Zimmer mit Herz | ❤️❤️❤️❤️❤️ | hotel, 🪙131, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 44.95 | tippe Zimmer 1A |  | furnish, 🪙131, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 47.34 | tippe Wunsch-Möbel (grün) | 🍯Honigtopf🪙 12 | furnish, 🪙119, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 49.52 | Bild quer_08_wunsch_moebela.png
+ 50.92 | Bild quer_09_wunsch_moebelb.png
+  52.1 | tippe Fertig | ✔️Fertig | hotel, 🪙119, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 54.04 | Ereignisse: arrive, checkin, placed
+ 54.83 | tippe Sprechblase | 🍰 | hotel, 🪙119, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 55.93 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙119, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  57.4 | Ereignisse: arrive, checkin
+ 58.06 | tippe Sprechblase | 🛋️ | hotel, 🪙119, ❤️2, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+ 59.04 | tippe Anbau (Hinweis befolgt) | 🏗️🪙50 | hotel, 🪙69, ❤️2, ⭐0, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+ 61.78 | Bild quer_10_anbau.png
+ 62.48 | tippe Zimmer 1A |  | hotel, 🪙69, ❤️2, ⭐0, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.']
+ 64.67 | tippe Zimmer 1A |  | hotel, 🪙69, ❤️2, ⭐0, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🙈Das Zimmer ist schon belegt.']
+ 67.03 | tippe Zimmer 1A |  | hotel, 🪙69, ❤️2, ⭐0, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '🙈Das Zimmer ist schon belegt.']
+ 69.01 | tippe Zimmer 1A |  | hotel, 🪙69, ❤️2, ⭐0, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🙈Das Zimmer ist schon belegt.', '📖Neu im Album: Küken', '🙈Das Zimmer ist schon belegt.']
+ 72.03 | Bild quer_11_lauf.png
+ 72.98 | Ereignisse: floor, album, arrive, rating(5❤️)
+ 74.22 | Bild quer_12_floora.png
+ 76.25 | Bild quer_13_floorb.png
+ 77.44 | tippe Sprechblase | 🛋️ | hotel, 🪙118, ❤️7, ⭐0, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 78.57 | tippe ＋ Zimmer | ＋ Zimmer | hotel, 🪙118, ❤️7, ⭐0, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: Was soll hier hin?, Meldungen: []
+  80.0 | wähle Schlafzimmer | 🛏️Schlafzimmer🪙 25 | hotel, 🪙93, ❤️7, ⭐0, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 82.08 | Bild quer_14_zimmer_gebaut.png
+ 83.13 | Ereignisse: room, rating(2❤️), star
+ 84.57 | Bild quer_15_rooma.png
+ 86.76 | Bild quer_16_roomb.png
+ 88.19 | Bild quer_17_fenster.png
+ 88.82 | Fenster zu | 👍Super! | hotel, 🪙121, ❤️9, ⭐1, 🏗️2, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 89.85 | tippe Sprechblase | 🛋️ | hotel, 🪙121, ❤️9, ⭐1, 🏗️2, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 90.87 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙121, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 91.84 | tippe Zimmer 1A |  | furnish, 🪙121, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  93.8 | tippe Wunsch-Möbel (grün) | 💺Sessel🪙 9 | furnish, 🪙112, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 95.43 | Bild quer_18_wunsch_moebela.png
+  97.2 | Bild quer_19_wunsch_moebelb.png
+ 98.17 | tippe Fertig | ✔️Fertig | hotel, 🪙112, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+100.34 | Bild quer_20_lauf.png
+101.25 | Ereignisse: album, arrive, checkin, placed, arrive
+101.76 | tippe Sprechblase | 🛋️ | hotel, 🪙112, ❤️9, ⭐1, 🏗️2, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+102.83 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙112, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+103.71 | tippe Zimmer 1A |  | furnish, 🪙112, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+105.67 | tippe Wunsch-Möbel (grün) | 💺Sessel🪙 9 | furnish, 🪙103, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+107.09 | Bild quer_21_wunsch_moebela.png
+108.76 | Bild quer_22_wunsch_moebelb.png
+109.68 | tippe Fertig | ✔️Fertig | hotel, 🪙103, ❤️9, ⭐1, 🏗️2, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Kuh']
+111.59 | Ereignisse: checkin, placed, album, arrive
+112.12 | tippe Sprechblase | 🌸 | hotel, 🪙103, ❤️9, ⭐1, 🏗️2, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+113.21 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙103, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 114.6 | Ereignisse: checkin
+115.14 | tippe Sprechblase | 🧶 | hotel, 🪙103, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+116.27 | tippe ＋ Zimmer | ＋ Zimmer | hotel, 🪙103, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: Was soll hier hin?, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+ 117.4 | wähle Schlafzimmer | 🛏️Schlafzimmer🪙 25 | hotel, 🪙78, ❤️9, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🛏️Alle Zimmer sind voll – bau ein neues Schlafzim']
+119.25 | Bild quer_23_zimmer_gebaut.png
+120.15 | Ereignisse: room
+121.55 | Bild quer_24_rooma.png
+123.41 | Bild quer_25_roomb.png
+124.58 | tippe Sprechblase | 🧶 | hotel, 🪙127, ❤️14, ⭐1, 🏗️2, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+126.43 | Bild quer_26_lauf.png
+127.31 | Ereignisse: rating(5❤️), arrive
+128.45 | Bild quer_27_ratinga.png
+130.02 | Bild quer_28_ratingb.png
+130.98 | tippe Sprechblase | 🧶 | hotel, 🪙127, ❤️14, ⭐1, 🏗️2, warten 4, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+132.04 | tippe Zimmer mit Herz | ❤️❤️❤️ | hotel, 🪙127, ❤️14, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+133.43 | Ereignisse: checkin, rating(2❤️)
+134.62 | Bild quer_29_ratinga.png
+136.36 | Bild quer_30_ratingb.png
+137.31 | tippe Sprechblase | 🧺🌸 | hotel, 🪙155, ❤️16, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+138.41 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙155, ❤️16, ⭐1, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+139.81 | Ereignisse: checkin, arrive
+140.34 | tippe Sprechblase | 🛏️ | hotel, 🪙155, ❤️16, ⭐1, 🏗️2, warten 3, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+141.27 | tippe Zimmer mit Herz | ❤️❤️ | hotel, 🪙155, ❤️16, ⭐1, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+142.67 | Ereignisse: checkin
+143.45 | tippe Sprechblase | 🛋️🛁 | hotel, 🪙155, ❤️16, ⭐1, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+144.77 | tippe Anbau (Hinweis befolgt) | 🏗️🪙140 | hotel, 🪙15, ❤️16, ⭐1, 🏗️3, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['🏗️Alle Zimmer sind voll – bau einen Anbau 🏗️!']
+ 147.5 | Bild quer_31_anbau.png
+148.42 | Ereignisse: floor, rating(2❤️)
+ 149.5 | Bild quer_32_lauf.png
+150.36 | Ende Kernschleife |  | hotel, 🪙43, ❤️18, ⭐1, 🏗️3, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+151.96 | Bild quer_33_ende.png
