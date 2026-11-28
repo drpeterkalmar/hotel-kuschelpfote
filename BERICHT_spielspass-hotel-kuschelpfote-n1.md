@@ -46,7 +46,7 @@ Gates: `node tests/node/run_all.mjs` grün; `tests/test_play.py` hoch + quer gr�
 Desktop 0 Fehler; Gate 1 im Browser bestanden (29 glückliche Gäste, 4 Anbauten, 4 Sterne, 0 hängend, 0 Fehler).
 Alle Spieler-Läufe nachher: 0 Seitenfehler, 0 Abbrüche.
 
-Version/Live: siehe Abschnitt „Live“ unten.
+Version **0.1.1**, Build/Service-Worker `bac121ddc8`, live (siehe unten).
 
 ## Offene rote Punkte
 - **M4 0,5:** Gäste stehen beim Benutzen sichtbar in Tisch/Sessel (G2 neu3 #17, #25, #37); Richter werten das als Clipping.
@@ -69,7 +69,17 @@ Version/Live: siehe Abschnitt „Live“ unten.
 - Richter-Anleitung: `tests/spass/richter_prompt.md`, `richter_prompt_g2.md`. Spielnotizen: `tests/spass/spielnotizen.md`.
 
 ## Live
-(wird nach dem Zusammenführen ergänzt)
+https://drpeterkalmar.github.io/hotel-kuschelpfote/ – HTTP 200; ausgeliefert `src/build.js` = `bac121ddc8`, `sw.js` VERSION =
+`bac121ddc8`, `src/config.js` enthält die neuen Regler. G3 gegen die Live-Seite gefahren (hoch + quer): Stern → Mondhotel →
+Menü → Neu anfangen → Ja → frischer Start klappt, 0 Seitenfehler (`tests/spass/shots/g3_live/trace.json`).
+Hinweis: installierte App einmal schließen und neu öffnen, dann lädt die neue Version.
+
+SPASS-ERGEBNIS: spiel=hotel-kuschelpfote vorher=0.69 nachher=0.85 gate=nein version=0.1.1 reparaturen=7
 
 ## Abschluss
-(wird nach dem Zusammenführen ergänzt)
+Hotel Kuschelpfote ist nach der neuen Spielspaß-Methode geprüft: Note 0,69 vorher, 0,85 nachher (Ziel 0,7).
+Echter Fehler behoben: „Neu anfangen“ ging nicht, weil die Sicherheitsfrage unsichtbar hinter dem Startbild lag.
+Dazu 6 Lesbarkeits-Fixes am Handy, z. B. ist das Hotel nach dem Einrichten wieder ganz im Bild, gewünschte Möbel sind grün markiert und der Hinweis „Zimmer voll“ sagt jetzt, was hilft.
+Version 0.1.1 ist live, alle Tests sind grün und 0 Fehler hoch und quer.
+Die strenge Freigabe ist noch nicht ganz erreicht: Gäste stehen beim Benutzen sichtbar „in“ Tisch oder Sessel, und bei vielen wartenden Gästen wird es hochkant eng.
+Ideen für später, nicht gebaut: eine echte Wahl in der ersten Minute, Gäste setzen sich auf Möbel, Herzen-Zähler mit Ziel.
