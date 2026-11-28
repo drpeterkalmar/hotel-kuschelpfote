@@ -1,0 +1,121 @@
+{
+ "datum": "2026-11-28T14:22:09",
+ "stand": "ab3",
+ "modus": "ab",
+ "runden": 3,
+ "varianten": [
+  {
+   "name": "alt",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&deko=0&sitzen=0&blasenreihe=0"
+  },
+  {
+   "name": "neu",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": ""
+  },
+  {
+   "name": "o_stern",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&dekoaus=stern"
+  },
+  {
+   "name": "o_pollen",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&dekoaus=pollen"
+  },
+  {
+   "name": "o_sitzen",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&sitzen=0"
+  }
+ ],
+ "profil": {
+  "drossel": 4,
+  "dpr": 2.6,
+  "sek": 10,
+  "start": "open",
+  "vsync": false
+ },
+ "szenen": {
+  "hotel_mond": {
+   "hoch": {
+    "alt": {
+     "p50": 4.1,
+     "p95": 5.6,
+     "fps": 245.2,
+     "calls": 99,
+     "tris": 62012,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      5.1,
+      5.7,
+      5.6
+     ],
+     "fehler": []
+    },
+    "neu": {
+     "p50": 3.9,
+     "p95": 5.1,
+     "fps": 255.2,
+     "calls": 101,
+     "tris": 60644,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      5.1,
+      5.3,
+      4.7
+     ],
+     "fehler": []
+    },
+    "o_stern": {
+     "p50": 4.2,
+     "p95": 6.8,
+     "fps": 223.5,
+     "calls": 100,
+     "tris": 60312,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      6.8,
+      5,
+      6.8
+     ],
+     "fehler": []
+    },
+    "o_pollen": {
+     "p50": 4,
+     "p95": 5.2,
+     "fps": 247.4,
+     "calls": 98,
+     "tris": 60807,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.7,
+      7.6,
+      5.2
+     ],
+     "fehler": []
+    },
+    "o_sitzen": {
+     "p50": 3.9,
+     "p95": 4.7,
+     "fps": 259.7,
+     "calls": 102,
+     "tris": 61717,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.7,
+      5.7,
+      4.6
+     ],
+     "fehler": []
+    }
+   }
+  }
+ }
+}

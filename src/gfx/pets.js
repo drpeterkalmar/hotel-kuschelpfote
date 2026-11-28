@@ -38,7 +38,9 @@ export class PetLayer {
       });
       // Höhe (für Helm/Blasen): Kopf-Oberkante
       const box = new THREE.Box3().setFromObject(gltf.scene);
-      const S = { gltf, parts, clips: Object.fromEntries(gltf.animations.map((a) => [a.name, a])), height: box.max.y, width: box.max.x - box.min.x };
+      // Beinlänge (für das Sitzen, n2): Unterkante bis Hüftgelenk eines Hinterbeins
+      const lg = gltf.scene.getObjectByName('leg-back-left'); const lp = new THREE.Vector3(); if (lg) lg.getWorldPosition(lp);
+      const S = { gltf, parts, clips: Object.fromEntries(gltf.animations.map((a) => [a.name, a])), height: box.max.y, width: box.max.x - box.min.x, legLen: lg ? Math.max(0.05, lp.y - box.min.y) : 0.2 };
       this.species[sp] = S;
       return S;
     })();
@@ -50,7 +52,8 @@ export class PetLayer {
     const rig = S.gltf.scene.clone(true);
     const nodes = S.parts.map((p) => findPath(rig, p.path));
     const mixer = new THREE.AnimationMixer(rig);
-    const pet = { id, sp, rig, nodes, mixer, actions: {}, cur: null, S, phase: Math.random() * 10 };
+    const legs = ['leg-back-left', 'leg-back-right', 'leg-front-left', 'leg-front-right'].map((n) => rig.getObjectByName(n)).filter(Boolean);
+    const pet = { id, sp, rig, nodes, mixer, actions: {}, cur: null, S, phase: Math.random() * 10, legs, legR0: legs.map((l) => l.rotation.x), sat: false };
     this.pets.set(id, pet);
     this.play(pet, 'idle');
   }
@@ -76,6 +79,9 @@ export class PetLayer {
       const st = states.get(id); if (!st || st.visible === false) continue;
       this.play(pet, st.anim || 'idle', st.animSpeed || 1);
       pet.mixer.update(dt);
+      // n2 sitzen: Hinterbeine nach vorn gestreckt, Vorderbeine leicht angewinkelt; danach Grundstellung zurück
+      if (st.pose === 'sit') { pet.legs.forEach((l, k) => (l.rotation.x = k < 2 ? -1.45 : -0.6)); pet.sat = true; }
+      else if (pet.sat) { pet.legs.forEach((l, k) => (l.rotation.x = pet.legR0[k])); pet.sat = false; }
       const r = pet.rig;
       const s = (st.scale || 1) * PET_SCALE;
       r.position.set(st.x, st.y, st.z); r.rotation.set(st.tilt || 0, st.yaw || 0, st.roll || 0);

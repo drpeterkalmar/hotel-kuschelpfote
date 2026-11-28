@@ -150,6 +150,8 @@ export class Sim {
     const { side } = parseRoomId(id); const dc = doorCell(side);
     this.walkTo(g, { kind: 'room', id, cell: dc });
     this.emit('checkin', g);
+    // n2 erstewahl: nach dem allerersten Einchecken kommt der 2. Gast bald – das einzige Zimmer ist belegt → echte Bau-Entscheidung in Minute 1
+    if (CFG.erstewahl && this.hotel.served === 0 && this.stats.arrived === 1 && this.vehicle.state === 'away') this.nextArrival = Math.min(this.nextArrival, 5);
     this.compactQueue();
     return { ok: true };
   }

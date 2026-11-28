@@ -24,7 +24,20 @@ export const CFG = {
   blasenversatz: Q.get('blasenversatz') !== '0',  // Wunschblasen dicht stehender Gäste versetzt statt übereinander
   wandabstand: Q.get('wandabstand') !== '0',      // Gäste ragen im Zimmer nicht mehr halb in die Wand (nur Darstellung)
   vollhinweis: Q.get('vollhinweis') !== '0',      // „Alle Zimmer voll“ nennt den passenden Weg (Zimmer / Bett / Anbau) statt immer „Schlafzimmer bauen“
+  // n2 (28.11.): Spielspaß-Ideen + offene Punkte, je ?name=0 = alter Stand
+  erstewahl: Q.get('erstewahl') !== '0',          // D1: 2. Gast kommt früh, Anleitung bietet „Schlafzimmer oder Restaurant?“, Wahl-Fenster zeigt, was es bringt
+  sitzen: Q.get('sitzen') !== '0',                // A2/M4: Gäste sitzen sichtbar AUF Sessel/Sofa (Sitzhöhe, Beine vorn) und stehen nicht im Tisch
+  herzziel: Q.get('herzziel') !== '0',            // D3/F2: HUD „⭐2 ❤️14/28“ statt nur dünnem Balken, Hüpfer beim Füllen
+  blasenreihe: Q.get('blasenreihe') !== '0',      // F1: viele Wartende → Blasen erst seitlich nebeneinander, dann nach oben
+  anbaukamera: Q.get('anbaukamera') !== '0',      // F1: nach dem Anbau kurz zum neuen Flügel, dann zurück (Wartende bleiben im Bild)
+  einrichtmuenzen: Q.get('einrichtmuenzen') !== '0', // F2: Münzen auch beim Einrichten sichtbar
+  weltsterne: Q.get('weltsterne') !== '0',        // F2: erste Ankunft in neuer Welt erklärt „hier eigene Sterne“
+  // Grafik verschönern (n2): ?deko=0 = alter Look; einzelne Teile zusätzlich abschaltbar
+  deko: Q.get('deko') !== '0',
+  dekoAus: new Set((Q.get('dekoaus') || '').split(',').filter(Boolean)),   // einzelne Teile aus: wolken,wind,falter,pollen,stern,wippen
 };
+// reduzierte Bewegung (Betriebssystem-Einstellung): keine fliegenden Herzen/Konfetti/Schwebe-Teilchen
+export const REDUCED = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const BAL = {
   // Etagen: Preis der n-ten zusätzlichen Etage (n = 0 → erste neue Etage)

@@ -1,9 +1,9 @@
 // Partikel (Herzchen, Funkeln, Staubwölkchen, Münzen, Noten, Zzz) – ein Points-Draw-Call mit Bild-Atlas.
 import * as THREE from 'three';
 
-export const P = { HEART: 0, SPARK: 1, DUST: 2, COIN: 3, NOTE: 4, ZZZ: 5, STAR: 6, PETAL: 7 };
+export const P = { HEART: 0, SPARK: 1, DUST: 2, COIN: 3, NOTE: 4, ZZZ: 5, STAR: 6, PETAL: 7, RING: 8 };
 function atlas() {
-  const S = 64, cv = document.createElement('canvas'); cv.width = S * 4; cv.height = S * 2; const c = cv.getContext('2d');
+  const S = 64, cv = document.createElement('canvas'); cv.width = S * 4; cv.height = S * 3; const c = cv.getContext('2d');
   const at = (i, fn) => { c.save(); c.translate((i % 4) * S + S / 2, Math.floor(i / 4) * S + S / 2); fn(c); c.restore(); };
   const heart = (k, r, col) => { k.fillStyle = col; k.beginPath(); k.moveTo(0, r * 0.9); k.bezierCurveTo(-r * 1.4, -r * 0.1, -r * 0.7, -r * 1.2, 0, -r * 0.45); k.bezierCurveTo(r * 0.7, -r * 1.2, r * 1.4, -r * 0.1, 0, r * 0.9); k.fill(); };
   at(P.HEART, (k) => { heart(k, 26, '#ff6f91'); k.fillStyle = 'rgba(255,255,255,0.7)'; k.beginPath(); k.ellipse(-9, -10, 5, 3, -0.6, 0, 7); k.fill(); });
@@ -14,6 +14,7 @@ function atlas() {
   at(P.ZZZ, (k) => { k.fillStyle = '#7fa8ff'; k.font = 'bold 40px "Trebuchet MS", sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText('z', 0, 2); });
   at(P.STAR, (k) => { k.fillStyle = '#ffd24a'; k.beginPath(); for (let a = 0; a < 10; a++) { const r = a % 2 ? 11 : 27; k.lineTo(Math.cos(a * Math.PI / 5 - 1.57) * r, Math.sin(a * Math.PI / 5 - 1.57) * r); } k.fill(); k.fillStyle = 'rgba(255,255,255,0.6)'; k.beginPath(); k.arc(-6, -6, 5, 0, 7); k.fill(); });
   at(P.PETAL, (k) => { k.fillStyle = '#ffb3c7'; k.beginPath(); k.ellipse(0, 0, 18, 10, 0.6, 0, 7); k.fill(); });
+  at(P.RING, (k) => { k.strokeStyle = 'rgba(255,255,255,0.95)'; k.lineWidth = 5; k.beginPath(); k.arc(0, 0, 27, 0, 7); k.stroke(); k.strokeStyle = 'rgba(255,255,255,0.35)'; k.lineWidth = 3; k.beginPath(); k.arc(0, 0, 21, 0, 7); k.stroke(); });   // n2: Freude-Ring
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 const MAX = 600;
@@ -30,7 +31,7 @@ export class FX {
       vertexShader: `attribute float aSize; attribute vec4 aCol; attribute float aTile; varying vec4 vCol; varying float vTile; uniform float scale;
         void main(){ vCol = aCol; vTile = aTile; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = aSize * scale / max(0.1, -mv.z); }`,
       fragmentShader: `uniform sampler2D map; varying vec4 vCol; varying float vTile;
-        void main(){ vec2 uv = gl_PointCoord; uv.y = 1.0 - uv.y; vec2 t = vec2(mod(vTile, 4.0), 1.0 - floor(vTile / 4.0)); vec4 c = texture2D(map, (t + uv) / vec2(4.0, 2.0));
+        void main(){ vec2 uv = gl_PointCoord; uv.y = 1.0 - uv.y; vec2 t = vec2(mod(vTile, 4.0), 2.0 - floor(vTile / 4.0)); vec4 c = texture2D(map, (t + uv) / vec2(4.0, 3.0));
           c.rgb = pow(c.rgb, vec3(2.2)) * vCol.rgb * 1.15; c.a *= vCol.a; if (c.a < 0.01) discard; gl_FragColor = c; }`,
       transparent: true, depthWrite: false,
     });
@@ -56,7 +57,7 @@ export class FX {
       p.vy -= p.g * dt; const d = Math.exp(-p.drag * dt); p.vx *= d; p.vz *= d; if (!p.g) p.vy *= d;
       p.x += p.vx * dt + (p.k === P.HEART || p.k === P.ZZZ || p.k === P.NOTE ? Math.sin(p.t * 4 + p.wob) * 0.004 : 0); p.y += p.vy * dt; p.z += p.vz * dt;
       const k = p.t / p.life;
-      const grow = p.k === P.DUST ? 0.6 + k * 1.2 : Math.min(1, p.t * 7) * (1 + 0.15 * Math.sin(p.t * 9));
+      const grow = p.k === P.RING ? 0.3 + k * 2.6 : p.k === P.DUST ? 0.6 + k * 1.2 : Math.min(1, p.t * 7) * (1 + 0.15 * Math.sin(p.t * 9));
       this.pos[j * 3] = p.x; this.pos[j * 3 + 1] = p.y; this.pos[j * 3 + 2] = p.z;
       this.size[j] = p.s * grow; this.tile[j] = p.k;
       this.col[j * 4] = p.c[0]; this.col[j * 4 + 1] = p.c[1]; this.col[j * 4 + 2] = p.c[2]; this.col[j * 4 + 3] = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;

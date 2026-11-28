@@ -1,6 +1,8 @@
 // Hotel Kuschelpfote – App: Start, Welten, Spielschleife, Gäste-Darstellung, Ereignisse → Partikel/Ton/Anzeige.
 import * as THREE from 'three';
-import { CFG, URLQ, BAL } from './config.js';
+import { CFG, URLQ, BAL, REDUCED } from './config.js';
+import { DEKO_T, DEKO_WIND } from './gfx/deko.js';
+import { flyTo } from './ui/juice.js';
 import { BUILD } from './build.js';
 import { Renderer } from './gfx/renderer.js';
 import { loadBundle, preloadPets } from './gfx/assets.js';
@@ -14,6 +16,7 @@ import { Sim } from './core/sim.js';
 import { AutoPlayer } from './core/autoplay.js';
 import { ITEM, FS, CELL, footprint, itemHeight } from './core/catalog.js';
 import { SIZES } from './core/sizes.js';
+import { PET_SCALE } from './gfx/pets.js';
 const furnSize = (model) => SIZES['moebel/' + model] || [0.5, 0.5, 0.5];
 import { allRooms, parseRoomId, getRoom } from './core/hotel.js';
 import { FH, cellCenter, LOBBY, wingLevel, wingY, wingZc, backZ, HALF_W, LOBBY_Z1, LOBBY_Z0, CORR, ROOM_D } from './core/layout.js';
@@ -40,6 +43,8 @@ app.guestVis = new Map();
 app.dirtyFurniture = true;
 app.sound = snd;
 snd.setEnabled(CFG.ton);
+if (CFG.deko && !REDUCED) document.body.classList.add('deko');   // n2: Startbild/Konfetti-Animationen nur mit Deko
+app.dekoLow = REDUCED;                                          // Auto-Drosselung: Schwebe-Teilchen/Schmetterlinge aus
 
 function setLoad(p) { const b = document.querySelector('#loadBar i'); if (b) b.style.width = Math.round(p * 100) + '%'; }
 function resize() { app.renderer.resize(); app.camCtl.resize(innerWidth, innerHeight); app.overlay && app.overlay.layout(); if (app.mode === 'hotel') app.camCtl.clamp(); app.furnish?.relayout(); }
@@ -119,6 +124,12 @@ export async function enterWorld(id) {
   document.getElementById('loading').classList.add('hidden');
   snd.stopMusic(); app.musicStarted = false; if (snd.audioState().ctx === 'running') { app.musicStarted = true; snd.startMusic(world); }
   if (world.id === 'blumenwiese' && !app.slot.tutorial.done) app.tutorial.start();
+  // n2 weltsterne: erste Ankunft in einer neuen Welt erklärt, warum die Anzeige bei 0 beginnt
+  if (CFG.weltsterne && world.id !== 'blumenwiese' && app.sim.hotel.served === 0 && !(app.slot.weltHinweis || {})[world.id]) {
+    (app.slot.weltHinweis ||= {})[world.id] = 1;
+    setTimeout(() => app.screens.toast(world.icon, `Neues Hotel im ${world.name}! Hier sammelst du neue Sterne ⭐ – die Sterne der Blumenwiese bleiben dir.`), 600);
+  }
+  applyDekoLow();
   saveSlot(app.slotIdx, app.slot);
 }
 app.enterWorld = enterWorld;
@@ -137,6 +148,12 @@ function hookSim(sim) {
     app.fx.emit(P.HEART, at(g, 1.5), { n: 2 + r.hearts * 2, up: 1.6, size: 0.55, spread: 0.5 });
     app.fx.emit(P.COIN, at(g, 1.3), { n: 3, up: 2.2, size: 0.45, grav: 4 });
     app.overlay.rating(r); app.screens.updateHud(); app.save();
+    if (CFG.deko) {   // n2: Freude-Ring, bei 5 Herzen Sternchen, Herzen/Münzen fliegen zur Anzeige
+      app.fx.emit(P.RING, at(g, 0.7), { n: 1, up: 0, vx: 0, vz: 0, spread: 0, size: 2.4, life: 0.8, drag: 0 });
+      if (r.hearts >= 5) app.fx.emit(P.STAR, at(g, 1.6), { n: 8, up: 2.2, size: 0.5, spread: 0.9, grav: 2 });
+      const v = app.guestVis.get(g.id), q = app.overlay.proj(v ? v.x : g.pos.x, (v ? v.y : g.pos.y) + 1.6, v ? v.z : g.pos.z);
+      if (q.vis) { flyTo(q.x, q.y, 'stars', '❤️', Math.min(4, Math.max(1, r.hearts - 1)), 150); flyTo(q.x, q.y, 'coins', '🪙', 3, 450); }
+    }
     const v = app.guestVis.get(g.id); if (v) v.celebrate = 1.6;
   });
   sim.on('star', (s) => { snd.sfx('star'); snd.haptic(); app.screens.starCelebrate(s.stars); app.save(); });
@@ -148,12 +165,19 @@ function hookSim(sim) {
     app.level = 99; app.hotelView.showLevel = 99;
     app.hotelView.rebuild(sim.hotel, f.floor); app.dirtyFurniture = true; app.shadowDirty = 3; app.camCtl.setWings(sim.hotel.floors.length); snd.sfx('build');
     // Kamera zum neuen Flügel, Funken über dem Bauplatz
+    const h0 = app.camCtl.h; const vorher = { tx: h0.tx, tz: h0.tz, ty: h0.ty, tdist: h0.tdist };
+    if (CFG.anbaukamera) app.camBack = { at: app.t + 2.4, v: vorher, tz: wingZc(f.floor) };   // n2: nach kurzem Blick zurück (Wartende im Bild)
     app.camCtl.h.tz = wingZc(f.floor); app.camCtl.h.tx = 0; app.camCtl.h.ty = wingY(f.floor); app.camCtl.h.tdist = Math.max(app.camCtl.h.tdist, 26);
     app.fx.emit(P.SPARK, { x: 0, y: wingY(f.floor) + 1.5, z: wingZc(f.floor) }, { n: 22, spread: 5, up: 2, size: 0.8 });
     app.tutorial.event('floor'); app.save(); app.screens.updateLevels();
   });
   sim.on('room', (r) => { app.hotelView.rebuild(sim.hotel); app.dirtyFurniture = true; app.shadowDirty = 3; snd.sfx('build'); const { floor, side } = parseRoomId(r.id); const c = cellCenter(floor, side, 3, 2); app.fx.emit(P.SPARK, { x: c.x - 0.4, y: c.y + 1.2, z: c.z }, { n: 14, spread: 2, size: 0.6 }); app.tutorial.event('room'); app.save(); });
-  sim.on('placed', () => { app.dirtyFurniture = true; app.shadowDirty = 2; });
+  sim.on('placed', (e) => { app.dirtyFurniture = true; app.shadowDirty = 2;
+    if (CFG.deko && e?.fu && app.mode === 'furnish') {   // n2: Staubwölkchen + Funkeln beim Hinstellen
+      const { floor, side } = parseRoomId(e.id); const c = furnitureCenter(floor, side, e.fu);
+      app.fx.emit(P.DUST, { x: c.x, y: c.y + 0.1, z: c.z }, { n: 8, up: 0.35, vx: 2.4, vz: 2.4, size: 0.75, life: 0.9, spread: 0.55, color: [1, 0.97, 0.92] });
+      app.fx.emit(P.SPARK, { x: c.x, y: c.y + 0.9, z: c.z }, { n: 5, up: 1.1, size: 0.45, spread: 0.5 });
+    } });
   sim.on('removed', () => { app.dirtyFurniture = true; app.shadowDirty = 2; });
   sim.on('ausflugGebaut', () => { app.env.setAusflug(true); app.shadowDirty = 2; snd.sfx('build'); const p = sim.world.ausflug.punkt; app.fx.emit(P.SPARK, { x: p.x, y: 1, z: p.z }, { n: 20, spread: 2, size: 0.7 }); app.save(); });
   sim.on('vehicle', (v) => { if (v.state === 'in') snd.sfx(sim.world.fahrzeug === 'blumenzug' ? 'toot' : 'open', { vol: 0.45 }); });
@@ -195,7 +219,7 @@ function guestStates(dt) {
     let v = app.guestVis.get(g.id);
     if (!v) { v = { yaw: g.dir, hop: 0, hopT: 0, sq: 0, lastY: g.pos.y, celebrate: 0, wasOnto: false, blink: Math.random() * 4, sleepFx: 0 }; app.guestVis.set(g.id, v); }
     // Blickrichtung weich
-    let dy = g.dir - v.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
+    let dy = (v.sitYaw ?? g.dir) - v.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
     v.yaw += dy * (1 - Math.exp(-10 * dt));
     let y = g.pos.y, anim = g.anim, animSpeed = 1, sy = 1, sx = 1, tilt = 0;
     const walking = g.path && g.pi < g.path.length && !g.inLift && !['queue', 'use', 'ausflug', 'waitRide', 'idleRoom'].includes(g.state);
@@ -238,21 +262,61 @@ function guestStates(dt) {
       } else { anim = Math.sin(ph * 3) > 0.3 ? 'dance' : 'eat'; }
     }
     if (g.inLift) { anim = 'idle'; }
+    // n2 sitzen: auf Sessel/Sofa/Bett sichtbar SITZEN (Sitzhöhe, nach vorn, Beine vorgestreckt); beim Essen/Spielen nicht im Möbel stehen
+    let pose = null; v.sitYaw = undefined;
+    if (CFG.sitzen && g.state === 'use' && g.act && !suit) {
+      const r = sitPlace(g, x, z, v);
+      if (r) { x = r.x; z = r.z; if (r.y !== undefined) { y = r.y + (moon ? Math.sin(app.t * 1.6 + g.id) * 0.03 : 0); pose = 'sit'; v.sitYaw = r.yaw; } }
+    }
+    // n2 deko: Laufen mit kleinem Hüpf-Wippen + Schaukeln, Stehen mit Atmen
+    let roll = 0;
+    if (CFG.deko && !CFG.dekoAus.has('wippen') && !moon && !suit && !pose) {
+      if (walking && !g.inLift) { const ph = app.t * 9 + g.id * 1.3; y += Math.abs(Math.sin(ph)) * 0.07; roll = Math.sin(ph) * 0.07; }
+      else { const b = Math.sin(app.t * 2.3 + g.id); sy *= 1 + b * 0.025; sx *= 1 - b * 0.012; }
+    }
     // Im Zimmer: Körper nicht in Außen-/Trennwände ragen lassen (nur Darstellung; Tür liegt an der Gangseite, dort kein Abstand)
-    if (CFG.wandabstand && !suit && !g.onto && !g.inLift && z < LOBBY_Z0 && Math.abs(x) > CORR / 2 + 0.05) {
+    if (CFG.wandabstand && !suit && !g.onto && !pose && !g.inLift && z < LOBBY_Z0 && Math.abs(x) > CORR / 2 + 0.05) {
       const m = WAND_M; const sx0 = Math.sign(x) || 1;
       if (Math.abs(x) > HALF_W - m) x = sx0 * (HALF_W - m);
       const loc = ((LOBBY_Z0 - z) % ROOM_D + ROOM_D) % ROOM_D;
       if (loc < m) z = LOBBY_Z0 - Math.floor((LOBBY_Z0 - z) / ROOM_D) * ROOM_D - m; else if (loc > ROOM_D - m) z = LOBBY_Z0 - (Math.floor((LOBBY_Z0 - z) / ROOM_D) + 1) * ROOM_D + m;
     }
-    states.set(g.id, { x, y, z, yaw: v.yaw, anim, animSpeed, sy, sx, tilt, suit });
+    states.set(g.id, { x, y, z, yaw: v.yaw, anim, animSpeed, sy, sx, tilt, suit, pose, roll });
     v.y = y; v.x = x; v.z = z;
   }
   // Gastgeber hinter der Theke
   const hostAnim = app.t % 11 < 1.4 ? 'gesture-positive' : 'idle';
-  states.set('host', { x: LOBBY.host.x, y: (app.world.physik.huepfen ? 0.06 + Math.sin(app.t * 1.4) * 0.05 : 0), z: LOBBY.host.z, yaw: -0.25, anim: hostAnim, scale: 0.95 });
+  const hb = CFG.deko ? Math.sin(app.t * 2.1) * 0.025 : 0;
+  states.set('host', { x: LOBBY.host.x, y: (app.world.physik.huepfen ? 0.06 + Math.sin(app.t * 1.4) * 0.05 : 0), z: LOBBY.host.z, yaw: -0.25, anim: hostAnim, scale: 0.95, sy: 1 + hb, sx: 1 - hb * 0.5 });
   return states;
 }
+// n2 sitzen: Sitzplatz bzw. Abstand zum Möbel (nur Darstellung, die Simulation bleibt unverändert)
+const SITZ_HOCH = { sitzen: 0.45, schlafen: 0.62, baden: 0.22 };
+const KOERPER_R = 0.62;   // halbe Körperlänge eines Gasts mit Schnauze (Würfeltier 1,25 m × PET_SCALE 0,8 ≈ 1 m + Nase)
+function sitPlace(g, x, z, v) {
+  const room = getRoom(app.sim.hotel, g.act.room); const fu = room?.furniture.find((f) => f.uid === g.act.uid); if (!fu) return null;
+  const { floor, side } = parseRoomId(g.act.room); const c = furnitureCenter(floor, side, fu);
+  const sz = furnSize(ITEM[fu.item].model), rr = fu.rot % 2;
+  const hw = (rr ? sz[2] : sz[0]) * FS / 2, hd = (rr ? sz[0] : sz[2]) * FS / 2, fh = sz[1] * FS;
+  const ry = -fu.rot * Math.PI / 2, fx = Math.sin(ry), fz = Math.cos(ry);   // Vorderseite des Modells
+  if (g.onto && SITZ_HOCH[g.act.use] !== undefined) {
+    const ext = Math.abs(fx) * hw + Math.abs(fz) * hd;                   // Ausdehnung nach vorn
+    const fwd = g.act.use === 'sitzen' ? ext * 0.32 : g.act.use === 'schlafen' ? ext * 0.08 : 0;
+    const sp = app.pets.species[g.species]; const leg = (sp ? sp.legLen : 0.2) * PET_SCALE;
+    return { x: c.x + fx * fwd, z: c.z + fz * fwd, y: c.y + fh * SITZ_HOCH[g.act.use] - leg * 0.6, yaw: Math.atan2(fx, fz) };
+  }
+  if (g.onto) return null;
+  // stehend am Möbel (essen, tanzen, spielen): Körper bis an die Kante, nicht hinein
+  const nx = Math.max(c.x - hw, Math.min(c.x + hw, x)), nz = Math.max(c.z - hd, Math.min(c.z + hd, z));
+  let dx = x - nx, dz = z - nz, d = Math.hypot(dx, dz);
+  if (d >= KOERPER_R) return { x, z };
+  if (d < 1e-3) { dx = x - c.x; dz = z - c.z; d = Math.hypot(dx, dz) || 1; return { x: c.x + dx / d * (Math.max(hw, hd) + KOERPER_R), z: c.z + dz / d * (Math.max(hw, hd) + KOERPER_R) }; }
+  return { x: nx + dx / d * KOERPER_R, z: nz + dz / d * KOERPER_R };
+}
+app.sitPlace = sitPlace;
+// Test-Hilfe (n2 Messung): Grundfläche eines Möbels in Weltkoordinaten
+app.furnRect = (roomId, uid) => { const fu = getRoom(app.sim.hotel, roomId)?.furniture.find((f) => f.uid === uid); if (!fu) return null; const { floor, side } = parseRoomId(roomId); const c = furnitureCenter(floor, side, fu);
+  const sz = furnSize(ITEM[fu.item].model), rr = fu.rot % 2, hw = (rr ? sz[2] : sz[0]) * FS / 2, hd = (rr ? sz[0] : sz[2]) * FS / 2; return { x0: c.x - hw, x1: c.x + hw, z0: c.z - hd, z1: c.z + hd }; };
 app.guestScreen = (g) => { const v = app.guestVis.get(g.id); return v ? new THREE.Vector3(v.x, v.y, v.z) : new THREE.Vector3(g.pos.x, g.pos.y, g.pos.z); };
 
 // ---------- Lift-Plattformen (eine je fahrendem Gast) ----------
@@ -280,7 +344,10 @@ function loop(now) {
 function frame(rdt) {
   app.renderer.r.info.reset();
   if (app.mode === 'trip') { app.trip.update(rdt); app.renderer.render(app.trip.scene, app.trip.cam); return; }
-  if (!app.sim || app.mode === 'loading' || app.mode === 'menu' && !app.sim) { app.renderer.render(app.scene, app.cam); return; }
+  if (!app.sim || app.mode === 'loading' || app.mode === 'menu' && !app.sim) {
+    // n2: im Startbildschirm/Laden ist das 3D verdeckt → nicht dauernd rendern (Akku), nur ab und zu
+    if (app.frames % 30 === 0 || app.frames < 4) app.renderer.render(app.scene, app.cam); return; }
+  if (app.mode === 'menu' && !document.getElementById('start').classList.contains('hidden')) { if (app.frames % 30 === 0) app.renderer.render(app.scene, app.cam); return; }
   const dt = rdt * CFG.tempo * (app.timeScale ?? 1);
   // Simulation in festen Teilschritten
   let rest = dt; while (rest > 1e-6) { const s = Math.min(rest, 0.05); app.sim.step(s); if (autoplayer) autoplayer.tick(s); rest -= s; }
@@ -308,6 +375,10 @@ function frame(rdt) {
   app.hotelView.update(rdt);
   app.env.update(rdt, app.t, app.sim.vehicle);
   app.camCtl.update(rdt);
+  DEKO_T.value = app.t;
+  if (app.env.deko?.shoot) app.env.deko.shoot.userData.update(rdt, app.cam);
+  dekoDrossel(rdt);
+  if (app.camBack && app.t >= app.camBack.at) { const h = app.camCtl.h, b = app.camBack; if (app.mode === 'hotel' && Math.abs(h.tz - b.tz) < 0.01) { h.tx = b.v.tx; h.tz = b.v.tz; h.ty = b.v.ty; h.tdist = b.v.tdist; app.camCtl.clamp(); } app.camBack = null; }
   app.fx.update(rdt, app.renderer.H / (2 * Math.tan(THREE.MathUtils.degToRad(app.cam.fov) / 2)));
   if (app.hotelView.blink) app.hotelView.blink.material.color.setHSL(0.02, 1, 0.55 + 0.25 * Math.sin(app.t * 3));
   if (app.shadowDirty > 0) { app.renderer.r.shadowMap.needsUpdate = true; app.shadowDirty--; }
@@ -315,6 +386,20 @@ function frame(rdt) {
   app.overlay.update(rdt);
   app.tutorial.update(rdt);
 }
+
+// n2 Auto-Drosselung: läuft das Spiel über 3 s unter ~24 Bildern/s, Schwebe-Teilchen + Schmetterlinge + Wind aus (kommt nicht zurück)
+let ema = 1 / 60, slowT = 0;
+function dekoDrossel(rdt) {
+  if (!CFG.deko || app.dekoLow) return;
+  ema += (rdt - ema) * 0.05; slowT = ema > 1 / 24 ? slowT + rdt : 0;
+  if (slowT > 3 && !URLQ.has('nodrossel')) { app.dekoLow = true; applyDekoLow(); }
+}
+function applyDekoLow() {
+  const d = app.env?.deko; if (!d) return;
+  for (const k of ['bf', 'motes']) if (d[k]) d[k].visible = !app.dekoLow && !CFG.dekoAus.has(k === 'bf' ? 'falter' : 'pollen');
+  DEKO_WIND.value = app.dekoLow ? 0 : 1;
+}
+app.applyDekoLow = applyDekoLow;
 
 // ---------- Debug-/Test-API ----------
 window.__game = {

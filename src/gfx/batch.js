@@ -4,9 +4,20 @@ import * as THREE from 'three';
 
 let sharedMat = null;
 export function propMaterial() { return sharedMat || (sharedMat = makePropMaterial()); }
-export function makePropMaterial(opts = {}) {
+// n2 deko: wind = { t: {value}, amp: {value} } → Blumen/Gras wiegen sich (Ausschlag wächst mit der Höhe im Modell)
+export function makePropMaterial(opts = {}, wind = null) {
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, ...opts });
   m.onBeforeCompile = (sh) => {
+    if (wind) {
+      sh.uniforms.uWT = wind.t; sh.uniforms.uWA = wind.amp;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uWT; uniform float uWA;')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+#ifdef USE_INSTANCING
+  { vec2 ip = vec2(instanceMatrix[3].x, instanceMatrix[3].z);
+    float sw = sin(uWT * 1.6 + ip.x * 0.35 + ip.y * 0.22) + 0.45 * sin(uWT * 2.9 + ip.x * 1.3);
+    float hgt = max(0.0, transformed.y); transformed.x += sw * uWA * hgt * hgt * 2.0; transformed.z += sw * uWA * 0.5 * hgt * hgt * 2.0; }
+#endif`);
+    }
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nattribute vec2 aMat;\nvarying float vGlow;')
       .replace('#include <color_vertex>', `
@@ -28,7 +39,7 @@ vGlow = aMat.y;`);
       .replace('#include <common>', '#include <common>\nvarying float vGlow;')
       .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * vGlow * 1.6;\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => 'propmat1';
+  m.customProgramCacheKey = () => (wind ? 'propmat1wind' : 'propmat1');
   return m;
 }
 const WHITE = new THREE.Color(1, 1, 1);

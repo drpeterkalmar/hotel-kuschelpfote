@@ -1,5 +1,8 @@
 node_modules/
-tests/shots/
+tests/shots/*
+!tests/shots/deko/
+tests/shots/deko/*
+!tests/shots/deko/vergleich_*.jpg
 tests/out/
 tests/perf/*.tmp
 __pycache__/

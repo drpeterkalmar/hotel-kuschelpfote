@@ -44,6 +44,16 @@ Handy zuerst (hoch und quer), läuft auch am Computer. Spielen: **https://drpete
 | `?blasenversatz=0` | alt: Wunschblasen dicht stehender Gäste übereinander |
 | `?wandabstand=0` | alt: Gäste ragen im Zimmer halb in die Wand |
 | `?vollhinweis=0` | alt: „Alle Zimmer voll“ sagt immer „Schlafzimmer bauen“, auch wenn nur ein Anbau hilft |
+| `?erstewahl=0` | alt: kein früher 2. Gast, keine Anleitungs-Frage „Schlafzimmer oder Restaurant?“, Wahl-Fenster ohne Hinweis (n2, 28.11.) |
+| `?sitzen=0` | alt: Gäste stehen beim Benutzen im Sessel/Tisch statt darauf zu sitzen bzw. davor zu stehen |
+| `?herzziel=0` | alt: Sterne als ⭐⭐☆☆☆ mit dünnem Balken statt „⭐2 ❤️14/28“ |
+| `?blasenreihe=0` | alt: Blasen vieler Wartender nur nach oben versetzt (hochkant gedrängt) |
+| `?anbaukamera=0` | alt: nach dem Anbau bleibt die Kamera beim neuen Flügel (Wartende aus dem Bild) |
+| `?einrichtmuenzen=0` | alt: beim Einrichten keine Münz-Anzeige |
+| `?weltsterne=0` | alt: kein Hinweis, dass eine neue Welt eigene Sterne sammelt |
+| `?deko=0` | alter Look (ohne Wolkenschatten, Wind, Schmetterlinge, Pollen/Sternenstaub, Sternschnuppen, Wippen, fliegende Herzen/Münzen, Freude-Ring, Möbel-Staub, Konfetti, Startbild-Animation) |
+| `?dekoaus=wolken,wind,falter,pollen,stern,wippen` | einzelne Verschönerungen aus |
+| `?nodrossel` | Auto-Drosselung der Deko aus (sonst: unter ~24 Bildern/s fallen Teilchen/Schmetterlinge/Wind weg) |
 
 Beispiel: `…/hotel-kuschelpfote/?alles=1&welt=mond`
 
@@ -85,6 +95,8 @@ python3 tests/trip_shots.py      # Ausflüge + Burst-Fotos vom Mondsprung (Flugz
 python3 tests/vision_shots.py    # Bilder für die Optik-Prüfung
 python3 tests/perf_gate.py --szenen tests/perf_szenen.json --stand X   # Mess-Gate Mittelklasse-Android
 python3 tests/test_pwa.py [URL]  # Service-Worker, Version, offline
+python3 tests/deko_shots.py vorher|nachher [--q "&deko=0"]; python3 tests/deko_shots.py --collage vorher nachher   # Optik-Rundgang
+python3 tests/mess_sitzen.py     # Messgröße „Sitzen statt Stecken“ (Abstand Körper–Möbel, Sitzhaltung)
 python3 tests/spass/spieler.py g1 g2 g3 [--tag neu] [--live]   # Spielspaß-Prüfung: Skript-Spieler, Spuren + Bilder (tests/spass/)
 python3 tests/spass/richter_mappe.py g1 …                       # Bildbögen + Spur für den getrennten Vision-Richter
 ```

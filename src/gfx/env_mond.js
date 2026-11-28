@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { makeLights, makeGround, noise2, seeded, freeSpot } from './env_common.js';
 import { PropLayer, propMaterial } from './batch.js';
 import { LOBBY } from '../core/layout.js';
+import { CFG } from '../config.js';
+import { makeMotes, makeShootingStar } from './deko.js';
 
 export const CRATERS = [[-16, -9, 4.2], [14, -12, 5.5], [24, 6, 3.5], [-26, 4, 6], [6, 16, 3], [-8, 20, 4.5], [32, -20, 8], [-34, -22, 7], [0, -26, 6], [18, 24, 5]];
 export function moonHeight(x, z, craters = CRATERS) {
@@ -98,8 +100,11 @@ export function build(ctx) {
   flame.rotation.x = Math.PI; flame.position.set(0, -0.2, 0); shuttle.add(flame);
   const pad = { x: LOBBY.stop.x - 0.8, z: LOBBY.stop.z + 0.6 };
   let dustT = 0;
+  // n2 deko: funkelnder Sternenstaub über der Station + Sternschnuppen am Himmel
+  let deko = null;
+  if (CFG.deko) { const motes = makeMotes([-14, -24, 14, 9], { n: 110, color: '#cfd8ff', size: 6, hMax: 6, rise: 0.12, seed: 21 }); const shoot = makeShootingStar(); if (CFG.dekoAus.has('pollen')) motes.visible = false; group.add(motes, shoot); deko = { motes, shoot: CFG.dekoAus.has('stern') ? null : shoot }; }
   return {
-    group, lights, ground, props,
+    group, lights, ground, props, deko,
     setAusflug(on) { flag.visible = on; ex.set(on ? exList : []); },
     update(dt, t, vehicle) {
       sky.stars.material.uniforms.t.value = t; sky.stars.material.uniforms.px.value = ctx.renderer.dpr;

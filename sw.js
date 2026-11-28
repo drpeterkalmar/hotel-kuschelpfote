@@ -1,5 +1,5 @@
 // Service-Worker: offline spielbar, Cache-Busting über Inhalts-Hash (tools/update_sw.py)
-const VERSION = 'bac121ddc8';
+const VERSION = '6d36a01bc8';
 const CACHE = 'kuschelpfote-' + VERSION;
 const ASSETS = [
   './',
@@ -77,6 +77,7 @@ const ASSETS = [
   'src/gfx/atlas.js',
   'src/gfx/batch.js',
   'src/gfx/blobs.js',
+  'src/gfx/deko.js',
   'src/gfx/env_common.js',
   'src/gfx/env_mond.js',
   'src/gfx/env_wiese.js',
@@ -86,6 +87,7 @@ const ASSETS = [
   'src/gfx/pets.js',
   'src/gfx/renderer.js',
   'src/main.js',
+  'src/ui/juice.js',
   'src/ui/overlay.js',
   'src/ui/screens.js',
   'src/worlds/blumenwiese.js',

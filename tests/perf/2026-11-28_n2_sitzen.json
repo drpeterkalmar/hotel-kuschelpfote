@@ -1,0 +1,18 @@
+{
+ "sitzen=0": {
+  "stehend_n": 26,
+  "stehend_min_m": 0.4,
+  "stehend_unter_045": 5,
+  "sitzend_n": 36,
+  "sitzend_mit_haltung": 0,
+  "fehler": []
+ },
+ "sitzen=1": {
+  "stehend_n": 20,
+  "stehend_min_m": 0.67,
+  "stehend_unter_045": 0,
+  "sitzend_n": 47,
+  "sitzend_mit_haltung": 47,
+  "fehler": []
+ }
+}

@@ -1,10 +1,11 @@
 // Bildschirme und Fenster: Start (3 Spielstände), Leiste, Zimmer-Typ-Wahl, Etage, Ausflug, Album, Welten, Menü, Credits.
 import { BAL, CFG } from '../config.js';
 import { BUILD } from '../build.js';
-import { ROOM_TYPES, ITEMS } from '../core/catalog.js';
+import { ROOM_TYPES, ITEMS, WISHES } from '../core/catalog.js';
 import { floorPrice, canBuildFloor, starsForFloor, roomPrice } from '../core/hotel.js';
 import { WORLD_LIST, SOON, ALL_SPECIES, SPECIES_NAME, worldUnlocked } from '../worlds/index.js';
 import { loadSlot, deleteSlot, AVATARS, SLOTS } from '../core/save.js';
+import { konfetti } from './juice.js';
 
 const $ = (id) => document.getElementById(id);
 const thumb = (sp) => `assets/thumbs/${sp}.png`;
@@ -67,9 +68,16 @@ export class Screens {
     const c = $('coinN'); const n = CFG.alles ? '∞' : String(app.slot.coins);
     if (c.textContent !== n) { c.textContent = n; $('coins').classList.remove('bump'); void $('coins').offsetWidth; $('coins').classList.add('bump'); }
     const h = app.sim?.hotel; if (!h) return;
-    $('starRow').textContent = '⭐'.repeat(h.stars) + '☆'.repeat(Math.max(0, 5 - h.stars));
     const th = BAL.sterneHerzen, lo = h.stars ? th[h.stars - 1] : 0, hi = th[h.stars] ?? th[th.length - 1];
     $('starBar').firstElementChild.style.width = (h.stars >= th.length ? 100 : Math.round((h.hearts - lo) / (hi - lo) * 100)) + '%';
+    if (CFG.herzziel) {
+      // n2 herzziel: Sterne als Zahl + Herzen bis zum nächsten Stern, Hüpfer wenn Herzen dazukommen
+      $('stars').classList.add('ziel');
+      $('starRow').textContent = '⭐' + h.stars;
+      const hz = $('heartGoal') || (() => { const e = document.createElement('span'); e.id = 'heartGoal'; $('starRow').after(e); return e; })();
+      const txt = h.stars >= th.length ? `❤️${h.hearts}` : `❤️${h.hearts}<small>/${hi}</small>`;
+      if (hz.innerHTML !== txt) { const grew = hz._n !== undefined && h.hearts > hz._n; hz.innerHTML = txt; hz._n = h.hearts; if (grew) { $('stars').classList.remove('bump'); void $('stars').offsetWidth; $('stars').classList.add('bump'); } }
+    } else $('starRow').textContent = '⭐'.repeat(h.stars) + '☆'.repeat(Math.max(0, 5 - h.stars));
     if (CFG.hudkurz) $('worldName').innerHTML = `<span>${app.world.icon}</span><span class="wn">${app.world.name}</span>`;
     else $('worldName').textContent = app.world.icon + ' ' + app.world.name;
     const fb = $('bFloor'); const can = canBuildFloor(h) && h.floors.length < BAL.maxEtagen;
@@ -83,7 +91,7 @@ export class Screens {
   }
   modal(html, onClose) {
     const m = $('modal'); m.classList.remove('hidden'); const c = m.querySelector('.card'); c.innerHTML = html;
-    m.classList.remove('ueberStart');
+    m.classList.remove('ueberStart'); c.classList.remove('feier');
     const close = () => { m.classList.add('hidden'); m.classList.remove('ueberStart'); c.innerHTML = ''; onClose && onClose(); };
     const t0 = performance.now();   // Geister-Klick des öffnenden Fingertipps nicht als Daneben-Tippen werten
     m.onclick = (e) => { if (e.target === m && performance.now() - t0 > 400) close(); };
@@ -101,8 +109,13 @@ export class Screens {
   roomTypePicker(roomId) {
     const app = this.app; if (app.mode !== 'hotel') return;
     const coins = app.slot.coins;
+    // n2 erstewahl: jede Wahl sagt, was sie bringt; passt sie zu einem Wunsch wartender Gäste → grün
+    const wait = app.sim.guests.filter((g) => ['arrive', 'toQueue', 'queue'].includes(g.state));
+    const vorteil = { schlaf: '＋1 Gast', restaurant: '🍰🍽️ ❤️', spa: '🛁 ❤️', spiel: '🧸 ❤️' };
+    const passt = (k) => (k === 'schlaf' ? wait.length > 0 && !app.sim.freeGuestRooms().length : wait.some((g) => g.wishes.some((w) => WISHES[w]?.room === k)));
     const opts = Object.entries(ROOM_TYPES).map(([k, t]) => { const pr = roomPrice(k), ok = CFG.alles || coins >= pr;
-      return `<button class="opt ${ok ? '' : 'no'}" data-t="${k}"><span class="e">${t.icon}</span><b>${t.name}</b><span class="pr">🪙 ${pr}</span></button>`; }).join('');
+      const extra = CFG.erstewahl ? `<span class="vt">${vorteil[k]}</span>` : '';
+      return `<button class="opt ${ok ? '' : 'no'} ${CFG.erstewahl && passt(k) ? 'want' : ''}" data-t="${k}"><span class="e">${t.icon}</span><b>${t.name}</b>${extra}<span class="pr">🪙 ${pr}</span></button>`; }).join('');
     const { card, close } = this.modal(`<h2>Was soll hier hin?</h2><div class="row">${opts}</div><button class="big close"><span>✖️</span><small>Zu</small></button>`);
     card.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
       const r = app.sim.buildRoom(roomId, b.dataset.t);
@@ -158,9 +171,10 @@ export class Screens {
     const app = this.app; const h = app.sim.hotel;
     const items = ITEMS.filter((i) => i.stars === stars && (!i.welt || i.welt === app.world.id)).map((i) => i.icon).join(' ');
     const mond = WORLD_LIST.find((w) => w.frei.welt === app.world.id && w.frei.sterne === stars);
-    const { card, close } = this.modal(`<h2>⭐ Neuer Stern! ⭐</h2><p style="font-size:34px">${'⭐'.repeat(stars)}</p>${items ? `<p>Neu im Katalog: <span style="font-size:26px">${items}</span></p>` : ''}
+    const { card, close } = this.modal(`<h2>⭐ Neuer Stern! ⭐</h2><p style="font-size:34px">${CFG.deko ? Array.from({ length: stars }, (_, i) => `<span class="sternpop" style="animation-delay:${0.15 + i * 0.16}s">⭐</span>`).join('') : '⭐'.repeat(stars)}</p>${items ? `<p>Neu im Katalog: <span style="font-size:26px">${items}</span></p>` : ''}
       ${starsForFloor(h.floors.length + 1) === stars ? '<p>🏗️ Du kannst das Hotel weiter anbauen!</p>' : ''}
       ${mond ? `<p style="font-size:20px;font-weight:900">${mond.icon} Das ${mond.name} ist offen!</p><div class="row"><button class="big ok go" style="min-width:150px"><span>🚀</span><small>Hinfliegen</small></button><button class="big close"><span>👍</span><small>Später</small></button></div>` : '<button class="big ok close"><span>👍</span><small>Super!</small></button>'}`);
+    if (CFG.deko) { card.classList.add('feier'); konfetti(mond ? 54 : 36); const cl = () => card.classList.remove('feier'); card.querySelectorAll('button').forEach((b) => b.addEventListener('click', cl)); }
     if (mond) { card.querySelector('.go').onclick = () => { close(); app.save(); app.enterWorld(mond.id); }; app.sound.haptic(); }
     app.fx.emit(6, { x: 0, y: app.hotelView.topY, z: 2 }, { n: 24, spread: 5, up: 2.5, size: 0.8 });
     this.updateHud();

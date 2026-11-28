@@ -64,9 +64,18 @@ export class Overlay {
       const done = [];
       for (const b of bubs) {
         const w = b.e._w || (b.e._w = b.e.offsetWidth || 60), hh = b.e._h || (b.e._h = b.e.offsetHeight || 50);
-        let dy = -4;
-        for (let k = 0; k < 4; k++) { const y = b.p.y + dy; if (!done.some((o) => Math.abs(o.x - b.p.x) < (o.w + w) / 2 - 6 && Math.abs(o.y - y) < Math.min(o.h, hh) - 6)) break; dy -= hh * 0.8; }
-        this.place(b.e, b.p, dy); done.push({ x: b.p.x, y: b.p.y + dy, w, h: hh });
+        let dy = -4, dx = 0;
+        const hit = (x, y) => done.some((o) => Math.abs(o.x - x) < (o.w + w) / 2 - 6 && Math.abs(o.y - y) < Math.min(o.h, hh) - 6);
+        if (CFG.blasenreihe && hit(b.p.x, b.p.y + dy)) {
+          // n2 blasenreihe: erst seitlich ausweichen (Zipfel zeigt weiter auf den Gast), dann nach oben
+          const cand = [w * 0.6, -w * 0.6, w * 1.15, -w * 1.15].map((o) => b.p.x + o).filter((x) => x > w / 2 + 4 && x < innerWidth - w / 2 - 4);
+          const x = cand.find((cx) => !hit(cx, b.p.y + dy));
+          if (x !== undefined) dx = x - b.p.x;
+        }
+        if (!dx) for (let k = 0; k < 4; k++) { const y = b.p.y + dy; if (!hit(b.p.x, y)) break; dy -= hh * 0.8; }
+        const q = dx ? { ...b.p, x: b.p.x + dx } : b.p;
+        const tl = Math.round(Math.max(-w / 2 + 14, Math.min(w / 2 - 14, -dx))); if (b.e._tail !== tl) { b.e._tail = tl; b.e.style.setProperty('--tail', tl + 'px'); }
+        this.place(b.e, q, dy); done.push({ x: q.x, y: q.y + dy, w, h: hh });
       }
       // Zimmer-Marken
       const free = new Set(sim.freeGuestRooms().map((r) => r.id));

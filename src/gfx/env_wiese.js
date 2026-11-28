@@ -5,6 +5,9 @@ import { PropLayer, propMaterial } from './batch.js';
 import { GeoBuilder } from './geo.js';
 import { atlasTexture, T } from './atlas.js';
 import { LOBBY } from '../core/layout.js';
+import { CFG } from '../config.js';
+import { makePropMaterial } from './batch.js';
+import { DEKO_T, DEKO_WIND, makeButterflies, makeMotes, addCloudShadows } from './deko.js';
 
 const TRACK_Z = 6.4;
 export function build(ctx) {
@@ -28,6 +31,7 @@ export function build(ctx) {
     return tmp.clone();
   }, (x, z) => hill(x, z) - 0.02);
   group.add(ground);
+  if (CFG.deko && !CFG.dekoAus.has('wolken')) addCloudShadows(ground.material);          // n2: Wolkenschatten wandern über die Wiese
   // Gleis (Schwellen + Schienen) nach links aus dem Bild
   const b = new GeoBuilder();
   for (let x = -70; x < -6.5; x += 0.7) b.box(x, 0, TRACK_Z - 0.75, x + 0.32, 0.08, TRACK_Z + 0.75, '#b98a62', T.PLAIN, 'pypzpxnx');
@@ -57,7 +61,20 @@ export function build(ctx) {
   for (const [x, z] of [[-9.2, -1.2], [11.8, 7.5], [-21, 6]]) list.push({ model: 'wiese/mushroomGroup', x, y: 0, z, rotY: x, scale: 2.4 });
   // Zaun hinten
   for (let x = -12; x <= 12; x += 2) list.push({ model: 'wiese/fence', x, y: 0, z: -22.5, rotY: 0, scale: 2 });
-  props.set(list);
+  // n2 deko: Blumen + Gras in eigener Ebene mit Wind-Material (wiegen sich), Rest wie bisher
+  if (CFG.deko && !CFG.dekoAus.has('wind')) {
+    const windy = new PropLayer(group, { material: makePropMaterial({}, { t: DEKO_T, amp: { get value() { return DEKO_WIND.value * 0.09; } } }) }); windy.addParts('wiese', bundles.wiese);
+    const isW = (it) => /flower|grass/.test(it.model);
+    windy.set(list.filter(isW)); props.set(list.filter((it) => !isW(it)));
+  } else props.set(list);
+  let deko = null;
+  if (CFG.deko) {
+    // Schmetterlinge über den Blumen rund ums Hotel (nicht in den Zimmern), Pollen im Sonnenlicht über Hotel + Wiese
+    const fl = [[-10, 0, -4], [10.5, 0, -6], [-9, 0, 6.5], [4, 0, 6.8], [-14, 0, -12], [13, 0, -14], [-3, 0, 8.5], [15, 0, 2], [-16, 0, 1], [9, 0, -18], [-9, 0, -19], [0, 0, 10]];
+    const bf = makeButterflies(fl); const motes = makeMotes([-14, -24, 14, 9], { n: 140, color: '#fff0b0', size: 6, hMax: 5.5 });
+    if (CFG.dekoAus.has('falter')) bf.visible = false; if (CFG.dekoAus.has('pollen')) motes.visible = false;
+    group.add(bf, motes); deko = { bf, motes };
+  }
   const picnic = new PropLayer(group); picnic.addParts('wiese', bundles.wiese);
   // Picknick-Platz (sichtbar, wenn gebaut)
   const P = LOBBY && ctx.world.ausflug.punkt;
@@ -84,7 +101,7 @@ export function build(ctx) {
   group.add(train);
   let puffT = 0;
   return {
-    group, lights, ground, props,
+    group, lights, ground, props, deko,
     setAusflug(on) { pg.visible = on; picnic.set(on ? picnicList : []); },
     update(dt, t, vehicle) {
       for (const c of clouds) { c.position.x += dt * 0.6; if (c.position.x > 120) c.position.x = -120; }

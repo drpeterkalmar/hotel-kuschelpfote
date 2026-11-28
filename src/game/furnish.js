@@ -45,6 +45,7 @@ export class Furnish {
     this.renderList(); this.relayout();
     app.sound.sfx('open');
     app.tutorial.event('furnish');
+    $('fCoins').classList.toggle('hidden', !CFG.einrichtmuenzen);   // n2: Münzen auch beim Einrichten sichtbar
   }
   close() {
     const app = this.app; if (app.mode !== 'furnish') return;
@@ -285,6 +286,7 @@ export class Furnish {
   }
   // ---------- je Bild ----------
   update(dt) {
+    if (CFG.einrichtmuenzen && this.roomId) { const n = CFG.alles ? '∞' : String(this.app.slot.coins); const e = $('fCoinN'); if (e.textContent !== n) { e.textContent = n; $('fCoins').classList.remove('bump'); void $('fCoins').offsetWidth; $('fCoins').classList.add('bump'); } }
     for (const [k, b] of this.bounce) { b.t += dt; this.app.dirtyFurniture = true; if (b.t > 0.6) this.bounce.delete(k); }
     if (this.app.mode !== 'furnish' || !this.foot) return;
     const d = this.drag;
