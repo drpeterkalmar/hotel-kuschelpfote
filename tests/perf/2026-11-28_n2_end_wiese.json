@@ -1,0 +1,101 @@
+{
+ "datum": "2026-11-28T15:57:51",
+ "stand": "n2_end_wiese",
+ "modus": "ab",
+ "runden": 5,
+ "varianten": [
+  {
+   "name": "alt",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&deko=0&sitzen=0&blasenreihe=0&markenplatz=0&herzziel=0"
+  },
+  {
+   "name": "neu",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": ""
+  }
+ ],
+ "profil": {
+  "drossel": 4,
+  "dpr": 2.6,
+  "sek": 10,
+  "start": "open",
+  "vsync": false
+ },
+ "szenen": {
+  "hotel_wiese": {
+   "hoch": {
+    "alt": {
+     "p50": 3.3,
+     "p95": 4.8,
+     "fps": 294.6,
+     "calls": 75,
+     "tris": 72398,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.8,
+      4.8,
+      4.9,
+      5.4,
+      4.8
+     ],
+     "fehler": []
+    },
+    "neu": {
+     "p50": 3.4,
+     "p95": 4.8,
+     "fps": 284.7,
+     "calls": 81,
+     "tris": 72423,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      5.6,
+      4.5,
+      4.6,
+      4.8,
+      5.1
+     ],
+     "fehler": []
+    }
+   },
+   "quer": {
+    "alt": {
+     "p50": 3.4,
+     "p95": 5,
+     "fps": 291.3,
+     "calls": 79,
+     "tris": 72284,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      5,
+      5.1,
+      5,
+      4.7,
+      4.8
+     ],
+     "fehler": []
+    },
+    "neu": {
+     "p50": 3.8,
+     "p95": 4.8,
+     "fps": 263.6,
+     "calls": 81,
+     "tris": 71653,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.8,
+      4.9,
+      4.7,
+      4.6,
+      4.9
+     ],
+     "fehler": []
+    }
+   }
+  }
+ }
+}

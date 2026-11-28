@@ -51,6 +51,7 @@ Handy zuerst (hoch und quer), läuft auch am Computer. Spielen: **https://drpete
 | `?anbaukamera=0` | alt: nach dem Anbau bleibt die Kamera beim neuen Flügel (Wartende aus dem Bild) |
 | `?einrichtmuenzen=0` | alt: beim Einrichten keine Münz-Anzeige |
 | `?weltsterne=0` | alt: kein Hinweis, dass eine neue Welt eigene Sterne sammelt |
+| `?markenplatz=0` | alt: „＋ Anbau“-/„＋ Zimmer“-Schilder dürfen sich am Rand überdecken (quer) |
 | `?deko=0` | alter Look (ohne Wolkenschatten, Wind, Schmetterlinge, Pollen/Sternenstaub, Sternschnuppen, Wippen, fliegende Herzen/Münzen, Freude-Ring, Möbel-Staub, Konfetti, Startbild-Animation) |
 | `?dekoaus=wolken,wind,falter,pollen,stern,wippen` | einzelne Verschönerungen aus |
 | `?nodrossel` | Auto-Drosselung der Deko aus (sonst: unter ~24 Bildern/s fallen Teilchen/Schmetterlinge/Wind weg) |
@@ -97,7 +98,7 @@ python3 tests/perf_gate.py --szenen tests/perf_szenen.json --stand X   # Mess-Ga
 python3 tests/test_pwa.py [URL]  # Service-Worker, Version, offline
 python3 tests/deko_shots.py vorher|nachher [--q "&deko=0"]; python3 tests/deko_shots.py --collage vorher nachher   # Optik-Rundgang
 python3 tests/mess_sitzen.py     # Messgröße „Sitzen statt Stecken“ (Abstand Körper–Möbel, Sitzhaltung)
-python3 tests/spass/spieler.py g1 g2 g3 [--tag neu] [--live]   # Spielspaß-Prüfung: Skript-Spieler, Spuren + Bilder (tests/spass/)
+python3 tests/spass/spieler.py g1 g2 g3 [--tag neu] [--live] [--q "&nodrossel"]   # Spielspaß-Prüfung: Skript-Spieler, Spuren + Bilder (tests/spass/)
 python3 tests/spass/richter_mappe.py g1 …                       # Bildbögen + Spur für den getrennten Vision-Richter
 ```
 

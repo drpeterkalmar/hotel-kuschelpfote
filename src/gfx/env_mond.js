@@ -102,7 +102,7 @@ export function build(ctx) {
   let dustT = 0;
   // n2 deko: funkelnder Sternenstaub über der Station + Sternschnuppen am Himmel
   let deko = null;
-  if (CFG.deko) { const motes = makeMotes([-14, -24, 14, 9], { n: 110, color: '#cfd8ff', size: 6, hMax: 6, rise: 0.12, seed: 21 }); const shoot = makeShootingStar(); if (CFG.dekoAus.has('pollen')) motes.visible = false; group.add(motes, shoot); deko = { motes, shoot: CFG.dekoAus.has('stern') ? null : shoot }; }
+  if (CFG.deko) { const motes = makeMotes([-14, -24, 14, 9], { n: 60, color: '#cfd8ff', size: 7, hMax: 6, rise: 0.12, seed: 21 }); const shoot = makeShootingStar(); if (CFG.dekoAus.has('pollen')) motes.visible = false; group.add(motes, shoot); deko = { motes, shoot: CFG.dekoAus.has('stern') ? null : shoot }; }
   return {
     group, lights, ground, props, deko,
     setAusflug(on) { flag.visible = on; ex.set(on ? exList : []); },

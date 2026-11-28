@@ -380,7 +380,19 @@ export class Sim {
       const inRoom = g.loc.kind === 'room' && g.loc.id === id;
       if (!(inRoom || g.act?.room === id) || !['use', 'toUse', 'idleRoom', 'back'].includes(g.state)) continue;
       if (g.state === 'toUse' && g.act?.room !== id) continue;
-      if (inRoom) { const { floor, side } = this.roomGeom(id); const c = cellCenter(floor, side, g.loc.cell[0], g.loc.cell[1]); g.pos = { ...c }; }
+      if (inRoom) {
+        const { floor, side, room } = this.roomGeom(id);
+        // n2 (M4): steht der Gast auf einer Zelle, die jetzt ein Möbel belegt, rückt er auf die nächste freie, erreichbare Zelle
+        if (CFG.sitzen) {
+          const occ = occupancy(room), [cx, cz] = g.loc.cell;
+          if (occ[cz * RW + cx] >= 0) {
+            const dc = doorCell(side); let best = null, bd = 1e9;
+            for (let z = 0; z < RD; z++) for (let x = 0; x < RW; x++) { if (occ[z * RW + x] >= 0) continue; const d = Math.hypot(x - cx, z - cz); if (d < bd && gridPath(occ, dc, [x, z])) { bd = d; best = [x, z]; } }
+            if (best) g.loc = { ...g.loc, cell: best };
+          }
+        }
+        const c = cellCenter(floor, side, g.loc.cell[0], g.loc.cell[1]); g.pos = { ...c };
+      }
       g.onto = false; g.path = []; g.pi = 0; g.state = 'idleRoom'; g.t = 0; g.act = null; g.anim = 'idle'; g.lastMove = this.t;
     }
   }

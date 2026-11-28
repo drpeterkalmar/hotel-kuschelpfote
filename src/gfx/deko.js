@@ -81,7 +81,7 @@ export function makeMotes(box, { n = 120, color = '#ffe9a8', size = 5, hMax = 5,
 }
 
 // Wolkenschatten: wandernde weiche Flecken auf einem Lambert-Boden (nur Fragment-Rechnung, keine Textur)
-export function addCloudShadows(mat, { strength = 0.22, scale = 0.035, speed = 0.55 } = {}) {
+export function addCloudShadows(mat, { strength = 0.13, scale = 0.035, speed = 0.55 } = {}) {
   const prev = mat.onBeforeCompile;
   mat.onBeforeCompile = (sh, r) => {
     prev && prev.call(mat, sh, r);

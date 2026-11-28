@@ -8,6 +8,7 @@ import { PetLayer } from '../gfx/pets.js';
 import { FX, P } from '../gfx/fx.js';
 import { GeoBuilder } from '../gfx/geo.js';
 import { atlasTexture, T } from '../gfx/atlas.js';
+import { CFG } from '../config.js';
 
 function butterflyTex(col) {
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const k = cv.getContext('2d');
@@ -39,6 +40,7 @@ export async function create(ctx) {
   const crew = [...new Set([avatar, ...species])].slice(0, 4);
   for (const sp of crew) await pets.ensure(sp);
   const seats = [[-1.0, -0.6, 0.4], [0.6, -0.9, -0.3], [-0.2, 0.9, 2.8], [1.2, 0.6, -0.9]];
+  if (CFG.deko) for (const q of seats) { q[0] *= 1.35; q[1] *= 1.3; }   // n2: Platz zum Hüpfen – Tiere stecken nicht ineinander
   crew.forEach((sp, i) => pets.add('c' + i, sp));
   const fx = new FX(scene);
   // Sammelsachen: Schmetterlinge (2 Flügel), schwebende Leckereien
@@ -51,7 +53,7 @@ export async function create(ctx) {
   const treatScale = (m) => { const z = SIZES['wiese/' + m]; return z ? TREAT_GROESSE / Math.max(z[0], z[1], z[2]) : 1.9; };
   const treatLayer = new PropLayer(scene, { cast: false }); treatLayer.addParts('wiese', bundles.wiese);
   const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.3, 500);
-  let spawnT = 0, got = 0;
+  let spawnT = 0, got = 0, jubel = 0;   // n2 deko: Jubel-Hüpfer der Picknick-Gäste nach jedem Fang
   const ray = new THREE.Raycaster(), v = new THREE.Vector3();
   function spawn() {
     const isFly = Math.random() < 0.6;
@@ -72,7 +74,7 @@ export async function create(ctx) {
       // nächstes Ding am Finger (großzügig)
       let best = null, bd = 70;
       for (const o of flies) { if (o.got) continue; v.set(o.x, o.y, o.z).project(cam); const d = Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y); if (d < bd) { bd = d; best = o; } }
-      if (best) { best.got = 0.001; got++; game.onCollect && game.onCollect(1); sfx('collect', { rate: 0.95 + Math.random() * 0.2 }); fx.emit(P.SPARK, { x: best.x, y: best.y, z: best.z }, { n: 6, up: 1, size: 0.5 }); fx.emit(P.HEART, { x: best.x, y: best.y, z: best.z }, { n: 1, size: 0.4 }); }
+      if (best) { best.got = 0.001; got++; jubel = 0.9; game.onCollect && game.onCollect(1); sfx('collect', { rate: 0.95 + Math.random() * 0.2 }); fx.emit(P.SPARK, { x: best.x, y: best.y, z: best.z }, { n: 6, up: 1, size: 0.5 }); fx.emit(P.HEART, { x: best.x, y: best.y, z: best.z }, { n: 1, size: 0.4 }); }
       void ray;
     },
     tapNearest() { const o = flies.find((f) => !f.got && Math.abs(f.x) < 5); if (!o) return false; v.set(o.x, o.y, o.z).project(cam); this.up((v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight); return true; },
@@ -95,7 +97,13 @@ export async function create(ctx) {
       for (let i = flies.length - 1; i >= 0; i--) if (flies[i].dead) flies.splice(i, 1);
       treatLayer.set(tl);
       const states = new Map();
-      crew.forEach((sp, i) => { const s = seats[i]; const party = Math.sin(t * 0.8 + i * 2) > 0.4; states.set('c' + i, { x: s[0], y: 0.04 + (party ? Math.abs(Math.sin(t * 7 + i)) * 0.12 : 0), z: s[1], yaw: s[2], anim: party ? 'dance' : 'eat' }); });
+      if (CFG.deko) {
+        // n2: nach einem Fang springen alle mit Stauchen hoch und schauen zum Korb; sonst Essen/Tanzen mit kräftigerem Wippen
+        jubel = Math.max(0, jubel - dt);
+        crew.forEach((sp, i) => { const s = seats[i]; const party = Math.sin(t * 0.8 + i * 2) > 0.2; const j = jubel > 0 ? Math.sin(Math.min(1, (0.9 - jubel + i * 0.08) / 0.6) * Math.PI) : 0;
+          const b = Math.abs(Math.sin(t * 7 + i)); const sq = j > 0 ? 1 + j * 0.12 : 1 + Math.sin(t * 3 + i) * 0.03;
+          states.set('c' + i, { x: s[0], y: 0.04 + j * 0.7 + (party ? b * 0.18 : 0), z: s[1], yaw: s[2] + (j > 0 ? Math.sin(t * 9) * 0.25 : Math.sin(t * 1.3 + i) * 0.2), roll: party ? Math.sin(t * 7 + i) * 0.12 : 0, sy: sq, sx: 2 - sq, anim: j > 0 || party ? 'dance' : 'eat' }); });
+      } else crew.forEach((sp, i) => { const s = seats[i]; const party = Math.sin(t * 0.8 + i * 2) > 0.4; states.set('c' + i, { x: s[0], y: 0.04 + (party ? Math.abs(Math.sin(t * 7 + i)) * 0.12 : 0), z: s[1], yaw: s[2], anim: party ? 'dance' : 'eat' }); });
       pets.update(dt, states);
       fx.update(dt, renderer.H / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2)));
       const portrait = innerHeight > innerWidth;

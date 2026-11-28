@@ -1,0 +1,109 @@
+{
+ "datum": "2026-11-28T15:52:13",
+ "stand": "n2_q",
+ "modus": "ab",
+ "runden": 5,
+ "varianten": [
+  {
+   "name": "neu",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": ""
+  },
+  {
+   "name": "o_gpu",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&dekoaus=wolken,wind,falter,pollen"
+  },
+  {
+   "name": "o_wolken",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&dekoaus=wolken"
+  },
+  {
+   "name": "o_wind",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&dekoaus=wind"
+  }
+ ],
+ "profil": {
+  "drossel": 4,
+  "dpr": 2.6,
+  "sek": 10,
+  "start": "open",
+  "vsync": false
+ },
+ "szenen": {
+  "hotel_wiese": {
+   "quer": {
+    "neu": {
+     "p50": 3.8,
+     "p95": 4.8,
+     "fps": 261.3,
+     "calls": 82,
+     "tris": 73020,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      5.3,
+      4.8,
+      4.8,
+      4.6,
+      4.7
+     ],
+     "fehler": []
+    },
+    "o_gpu": {
+     "p50": 3.4,
+     "p95": 4.8,
+     "fps": 292.1,
+     "calls": 74,
+     "tris": 71879,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      5.4,
+      4.5,
+      4.8,
+      4.8,
+      4.8
+     ],
+     "fehler": []
+    },
+    "o_wolken": {
+     "p50": 4,
+     "p95": 5.1,
+     "fps": 249.9,
+     "calls": 83,
+     "tris": 73412,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      5,
+      5.5,
+      4.9,
+      5.8,
+      5.1
+     ],
+     "fehler": []
+    },
+    "o_wind": {
+     "p50": 3.8,
+     "p95": 5,
+     "fps": 263,
+     "calls": 84,
+     "tris": 72784,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.8,
+      5,
+      5.2,
+      6.9,
+      4.6
+     ],
+     "fehler": []
+    }
+   }
+  }
+ }
+}

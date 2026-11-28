@@ -9,6 +9,7 @@ const layer = () => document.getElementById('ui');
 export function flyTo(x, y, targetId, icon, n = 3, delay = 0) {
   if (!on()) return;
   const tgt = document.getElementById(targetId); if (!tgt || tgt.offsetParent === null) return;
+  if (!document.getElementById('modal').classList.contains('hidden')) return;   // nie über ein Fenster (Stern-Titel blieb sonst verdeckt)
   const r = tgt.getBoundingClientRect(), tx = r.left + Math.min(28, r.width / 2), ty = r.top + r.height / 2;
   for (let i = 0; i < n; i++) {
     const e = document.createElement('div'); e.className = 'fly'; e.textContent = icon;
@@ -29,9 +30,9 @@ export function konfetti(n = 36) {
   const box = document.createElement('div'); box.className = 'konfetti';
   for (let i = 0; i < n; i++) {
     const p = document.createElement('i');
-    p.style.left = (15 + Math.random() * 70) + '%'; p.style.background = cols[i % cols.length];
+    const side = i % 2 ? 1 : -1; p.style.left = (side < 0 ? 2 + Math.random() * 16 : 82 + Math.random() * 16) + '%'; p.style.background = cols[i % cols.length];   // von den Seiten: Fenstertitel bleibt lesbar
     p.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's'; p.style.animationDuration = (1.6 + Math.random() * 0.9).toFixed(2) + 's';
-    p.style.setProperty('--dx', ((Math.random() - 0.5) * 260).toFixed(0) + 'px'); p.style.setProperty('--rot', (360 + Math.random() * 540).toFixed(0) + 'deg');
+    p.style.setProperty('--dx', (-side * (40 + Math.random() * 110)).toFixed(0) + 'px'); p.style.setProperty('--rot', (360 + Math.random() * 540).toFixed(0) + 'deg');
     if (i % 3 === 0) p.style.borderRadius = '50%';
     box.appendChild(p);
   }

@@ -1,0 +1,159 @@
+{
+ "datum": "2026-11-28T16:08:32",
+ "stand": "n2_end_rest",
+ "modus": "ab",
+ "runden": 3,
+ "varianten": [
+  {
+   "name": "alt",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": "&deko=0&sitzen=0&blasenreihe=0&markenplatz=0&herzziel=0"
+  },
+  {
+   "name": "neu",
+   "wurzel": "/Users/wohnzimmer/dev/.wt/hotel-kuschelpfote-spielspass-hotel-kuschelpfote-n2-umsetzen-grafik",
+   "zusatz": ""
+  }
+ ],
+ "profil": {
+  "drossel": 4,
+  "dpr": 2.6,
+  "sek": 10,
+  "start": "open",
+  "vsync": false
+ },
+ "szenen": {
+  "einrichten": {
+   "hoch": {
+    "alt": {
+     "p50": 3.3,
+     "p95": 4.7,
+     "fps": 297.1,
+     "calls": 78,
+     "tris": 68059,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.7,
+      4.6,
+      4.7
+     ],
+     "fehler": []
+    },
+    "neu": {
+     "p50": 3.3,
+     "p95": 4.6,
+     "fps": 297.1,
+     "calls": 81,
+     "tris": 68414,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.6,
+      4.6,
+      4.7
+     ],
+     "fehler": []
+    }
+   },
+   "quer": {
+    "alt": {
+     "p50": 3.3,
+     "p95": 4.6,
+     "fps": 296.4,
+     "calls": 75,
+     "tris": 69131,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.6,
+      4.6,
+      4.7
+     ],
+     "fehler": []
+    },
+    "neu": {
+     "p50": 3.3,
+     "p95": 4.8,
+     "fps": 295.3,
+     "calls": 77,
+     "tris": 68520,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.9,
+      4.6,
+      4.8
+     ],
+     "fehler": []
+    }
+   }
+  },
+  "mondsprung": {
+   "hoch": {
+    "alt": {
+     "p50": 3.4,
+     "p95": 4.7,
+     "fps": 290.2,
+     "calls": 48,
+     "tris": 43059,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.6,
+      4.7,
+      4.7
+     ],
+     "fehler": []
+    },
+    "neu": {
+     "p50": 3.4,
+     "p95": 4.7,
+     "fps": 290.1,
+     "calls": 48,
+     "tris": 43057,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.6,
+      4.7,
+      4.7
+     ],
+     "fehler": []
+    }
+   },
+   "quer": {
+    "alt": {
+     "p50": 4,
+     "p95": 5.3,
+     "fps": 247.5,
+     "calls": 50,
+     "tris": 43567,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.9,
+      5.3,
+      5.4
+     ],
+     "fehler": []
+    },
+    "neu": {
+     "p50": 3.8,
+     "p95": 5.1,
+     "fps": 260.1,
+     "calls": 50,
+     "tris": 43555,
+     "gpu50": null,
+     "gpu95": null,
+     "runden_p95": [
+      4.8,
+      5.1,
+      5.6
+     ],
+     "fehler": []
+    }
+   }
+  }
+ }
+}

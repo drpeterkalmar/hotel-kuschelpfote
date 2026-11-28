@@ -1,0 +1,228 @@
+Gruppe g3_n2, Seed 7, Regler ''
+Bild-Index:
+#1 = hoch_01_start.png
+#2 = hoch_02_floora.png
+#3 = hoch_03_floorb.png
+#4 = hoch_04_stara.png
+#5 = hoch_05_starb.png
+#6 = hoch_06_fenster.png
+#7 = hoch_07_ausflug_start.png
+#8 = hoch_08_ausflug_tippen.png
+#9 = hoch_09_ausflug_tippen.png
+#10 = hoch_10_ausflug_endea.png
+#11 = hoch_11_ausflug_endeb.png
+#12 = hoch_12_ausflugGebauta.png
+#13 = hoch_13_ausflugGebautb.png
+#14 = hoch_14_stara.png
+#15 = hoch_15_starb.png
+#16 = hoch_16_floora.png
+#17 = hoch_17_floorb.png
+#18 = hoch_18_stara.png
+#19 = hoch_19_starb.png
+#20 = hoch_20_mond_freia.png
+#21 = hoch_21_mond_freib.png
+#22 = hoch_22_mondhotela.png
+#23 = hoch_23_mondhotelb.png
+#24 = hoch_24_menu.png
+#25 = hoch_25_start_mit_stand.png
+#26 = hoch_26_wirklich_loeschen.png
+#27 = hoch_27_slot_leer.png
+#28 = hoch_28_neustart.png
+#29 = quer_01_start.png
+#30 = quer_02_floora.png
+#31 = quer_03_floorb.png
+#32 = quer_04_stara.png
+#33 = quer_05_starb.png
+#34 = quer_06_fenster.png
+#35 = quer_07_floora.png
+#36 = quer_08_floorb.png
+#37 = quer_09_stara.png
+#38 = quer_10_starb.png
+#39 = quer_11_ausflugGebauta.png
+#40 = quer_12_ausflugGebautb.png
+#41 = quer_13_ausflug_start.png
+#42 = quer_14_ausflug_tippen.png
+#43 = quer_15_ausflug_tippen.png
+#44 = quer_16_ausflug_endea.png
+#45 = quer_17_ausflug_endeb.png
+#46 = quer_18_stara.png
+#47 = quer_19_starb.png
+#48 = quer_20_mond_freia.png
+#49 = quer_21_mond_freib.png
+#50 = quer_22_mondhotela.png
+#51 = quer_23_mondhotelb.png
+#52 = quer_24_menu.png
+#53 = quer_25_start_mit_stand.png
+#54 = quer_26_wirklich_loeschen.png
+#55 = quer_27_slot_leer.png
+#56 = quer_28_neustart.png
+
+Spur (Takt s | Eingabe | Ziel | Zustand: Modus, Münzen, Herzen, Sterne, Anbauten, wartende Gäste, festhängende Gäste, Anleitung, Fenster, Meldungen):
+== hoch (Abbruch: None, Seitenfehler: 0)
+   0.0 | Hotel offen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  1.72 | Bild hoch_01_start.png
+  1.74 | Autopilot an (Routine im Zeitraffer) |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Schwein']
+  1.77 | Ereignisse: album, arrive
+  2.98 | Ereignisse: room, floor, checkin
+  4.28 | Bild hoch_02_floora.png
+  6.56 | Bild hoch_03_floorb.png
+  8.33 | Ereignisse: arrive, checkin
+  9.53 | Ereignisse: album, arrive
+ 14.64 | Ereignisse: album, arrive
+  15.9 | Ereignisse: rating(2❤️), placed, checkin, room, placed
+ 17.14 | Ereignisse: sparschwein, rating(5❤️), checkin, room
+ 18.35 | Ereignisse: arrive
+ 19.67 | Ereignisse: checkin
+ 23.86 | Ereignisse: arrive
+ 26.33 | Ereignisse: arrive
+ 28.83 | Ereignisse: rating(5❤️), star, checkin, rating(2❤️)
+ 30.44 | Bild hoch_04_stara.png
+ 32.65 | Bild hoch_05_starb.png
+ 34.33 | Bild hoch_06_fenster.png
+ 35.86 | Fenster zu | 👍Super! | hotel, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 37.64 | tippe Ausflug | 🧺🪙120 | hotel, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: 🧺 Blumenpicknick, Meldungen: []
+ 38.92 | tippe Mitmachen | ▶️Mitmachen! | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 42.34 | Bild hoch_07_ausflug_start.png
+ 42.35 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 43.06 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 43.74 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 45.77 | Bild hoch_08_ausflug_tippen.png
+ 45.78 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  46.5 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 47.21 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 47.92 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 49.73 | Bild hoch_09_ausflug_tippen.png
+ 49.75 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 50.45 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 51.16 | tippe Schmetterling/Leckerei |  | trip, 🪙57, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 54.17 | Bild hoch_10_ausflug_endea.png
+ 55.45 | Bild hoch_11_ausflug_endeb.png
+ 56.77 | tippe Zum Hotel | 🏨Zum Hotel | hotel, 🪙63, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 58.48 | zurück im Hotel |  | hotel, 🪙63, ❤️19, ⭐1, 🏗️2, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  59.7 | Ereignisse: placed, checkin, arrive, rating(5❤️), ausflugGebaut, checkin, arrive, album, arrive
+ 61.08 | Bild hoch_12_ausflugGebauta.png
+ 62.73 | Bild hoch_13_ausflugGebautb.png
+ 64.91 | Ereignisse: rating(5❤️), placed, checkin, rating(5❤️), star, placed, checkin, album, arrive
+ 66.33 | Bild hoch_14_stara.png
+ 68.12 | Bild hoch_15_starb.png
+ 69.48 | Fenster zu | 👍Super! | hotel, 🪙138, ❤️29, ⭐2, 🏗️2, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 71.17 | Ereignisse: arrive, rating(3❤️), placed, placed, checkin, floor
+  72.8 | Bild hoch_16_floora.png
+ 74.23 | Bild hoch_17_floorb.png
+ 75.91 | Ereignisse: arrive, rating(5❤️), checkin
+ 77.12 | Ereignisse: arrive
+ 78.33 | Ereignisse: rating(5❤️), placed, placed, checkin, room, placed
+ 81.76 | Ereignisse: arrive
+ 84.11 | Ereignisse: rating(5❤️), checkin, room, placed, checkin
+  86.5 | Ereignisse: arrive
+  92.5 | Ereignisse: arrive
+  93.7 | Ereignisse: rating(5❤️), placed, checkin
+ 94.91 | Ereignisse: rating(5❤️), placed, placed, checkin
+ 96.09 | Ereignisse: arrive
+ 97.32 | Ereignisse: rating(5❤️), star
+ 98.97 | Bild hoch_18_stara.png
+100.68 | Bild hoch_19_starb.png
+102.92 | Bild hoch_20_mond_freia.png
+104.51 | Bild hoch_21_mond_freib.png
+105.73 | tippe Hinfliegen (Mond) | 🚀Hinfliegen | hotel, 🪙160, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+108.66 | Bild hoch_22_mondhotela.png
+110.28 | Bild hoch_23_mondhotelb.png
+111.67 | tippe Menü | ☰ | hotel, 🪙160, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: ☰ Menü, Meldungen: []
+113.55 | Bild hoch_24_menu.png
+114.34 | tippe Spielstand wechseln | 👧Spielstand wechseln | menu, 🪙160, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+116.07 | Bild hoch_25_start_mit_stand.png
+116.73 | tippe Neu anfangen | 🗑️Neu anfangen | menu, 🪙160, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: 🗑️, Meldungen: []
+118.25 | Bild hoch_26_wirklich_loeschen.png
+118.83 | tippe Ja | ✔️Ja | menu, 🪙160, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+120.44 | Bild hoch_27_slot_leer.png
+121.06 | Los! (neu) | ▶️Los! | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+122.37 | Neustart geladen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Schwein']
+123.35 | Bild hoch_28_neustart.png
+123.36 | Ereignisse: checkin, arrive, arrive
+== quer (Abbruch: None, Seitenfehler: 0)
+   0.0 | Hotel offen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  1.44 | Bild quer_01_start.png
+  1.46 | Autopilot an (Routine im Zeitraffer) |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Schwein']
+  1.47 | Ereignisse: album, arrive
+  2.67 | Ereignisse: room, floor
+  4.15 | Bild quer_02_floora.png
+  5.64 | Bild quer_03_floorb.png
+  7.36 | Ereignisse: checkin, arrive
+  8.57 | Ereignisse: checkin
+  9.71 | Ereignisse: album, arrive
+ 15.69 | Ereignisse: album, arrive
+ 16.89 | Ereignisse: rating(2❤️), placed, checkin, room, placed
+ 18.11 | Ereignisse: sparschwein
+ 19.31 | Ereignisse: rating(5❤️), placed, checkin, room
+ 22.99 | Ereignisse: album, arrive
+  25.4 | Ereignisse: placed, checkin
+ 27.82 | Ereignisse: arrive
+ 29.03 | Ereignisse: rating(5❤️), star, rating(5❤️)
+ 30.98 | Bild quer_04_stara.png
+ 32.95 | Bild quer_05_starb.png
+ 34.64 | Bild quer_06_fenster.png
+ 35.49 | Fenster zu | 👍Super! | hotel, 🪙30, ❤️17, ⭐1, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 37.19 | Ereignisse: checkin, floor, arrive, sparschwein, checkin, rating(5❤️), room, placed
+ 38.74 | Bild quer_07_floora.png
+ 40.53 | Bild quer_08_floorb.png
+ 42.21 | Ereignisse: album, arrive, checkin, rating(5❤️), room
+ 43.35 | Ereignisse: arrive
+ 45.76 | Ereignisse: checkin
+ 46.96 | Ereignisse: rating(5❤️), star
+ 49.02 | Bild quer_09_stara.png
+ 51.03 | Bild quer_10_starb.png
+ 52.23 | Fenster zu | 👍Super! | hotel, 🪙96, ❤️34, ⭐2, 🏗️3, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 53.94 | Ereignisse: arrive, placed, checkin, rating(2❤️), arrive
+ 55.12 | Ereignisse: placed, checkin
+ 57.54 | Ereignisse: arrive
+ 59.94 | Ereignisse: placed, checkin
+ 62.33 | Ereignisse: rating(5❤️), rating(5❤️), ausflugGebaut
+ 63.71 | Bild quer_11_ausflugGebauta.png
+ 65.26 | Bild quer_12_ausflugGebautb.png
+ 66.97 | tippe Ausflug | 🧺🪙120 | hotel, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: 🧺 Blumenpicknick, Meldungen: []
+  68.4 | tippe Mitmachen | ▶️Mitmachen! | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 72.09 | Bild quer_13_ausflug_start.png
+ 72.11 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 72.83 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 73.58 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 75.23 | Bild quer_14_ausflug_tippen.png
+ 75.26 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 75.92 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 76.58 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 77.29 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 79.37 | Bild quer_15_ausflug_tippen.png
+ 79.38 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  80.1 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  80.8 | tippe Schmetterling/Leckerei |  | trip, 🪙61, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 83.23 | Bild quer_16_ausflug_endea.png
+ 84.79 | Bild quer_17_ausflug_endeb.png
+ 85.98 | tippe Zum Hotel | 🏨Zum Hotel | hotel, 🪙69, ❤️44, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 87.68 | zurück im Hotel |  | hotel, 🪙118, ❤️49, ⭐2, 🏗️3, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+  88.9 | Ereignisse: arrive, checkin, rating(5❤️), arrive
+  91.3 | Ereignisse: checkin, rating(5❤️)
+ 93.71 | Ereignisse: arrive
+ 96.12 | Ereignisse: checkin
+ 99.71 | Ereignisse: arrive
+102.11 | Ereignisse: placed, checkin
+104.52 | Ereignisse: arrive
+106.91 | Ereignisse: rating(5❤️)
+108.11 | Ereignisse: placed, checkin, rating(5❤️), star, arrive
+110.23 | Bild quer_18_stara.png
+112.34 | Bild quer_19_starb.png
+114.13 | Bild quer_20_mond_freia.png
+116.11 | Bild quer_21_mond_freib.png
+ 117.1 | tippe Hinfliegen (Mond) | 🚀Hinfliegen | hotel, 🪙13, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+120.14 | Bild quer_22_mondhotela.png
+122.92 | Bild quer_23_mondhotelb.png
+124.22 | tippe Menü | ☰ | hotel, 🪙13, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: ☰ Menü, Meldungen: []
+125.97 | Bild quer_24_menu.png
+126.89 | tippe Spielstand wechseln | 👧Spielstand wechseln | menu, 🪙13, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+129.06 | Bild quer_25_start_mit_stand.png
+129.69 | tippe Neu anfangen | 🗑️Neu anfangen | menu, 🪙13, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: 🗑️, Meldungen: []
+131.09 | Bild quer_26_wirklich_loeschen.png
+131.68 | tippe Ja | ✔️Ja | menu, 🪙13, ❤️0, ⭐0, 🏗️1, warten 2, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+133.48 | Bild quer_27_slot_leer.png
+134.55 | Los! (neu) | ▶️Los! | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 0, hängen 0, Anleitung: None, Fenster: None, Meldungen: []
+ 136.2 | Neustart geladen |  | hotel, 🪙140, ❤️0, ⭐0, 🏗️1, warten 1, hängen 0, Anleitung: None, Fenster: None, Meldungen: ['📖Neu im Album: Kuh']
+138.37 | Bild quer_28_neustart.png
+138.39 | Ereignisse: placed, checkin, rating(5❤️), arrive, placed, checkin, floor, arrive

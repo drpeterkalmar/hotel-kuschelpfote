@@ -1,7 +1,7 @@
 // Einrichten-Ansicht: Zimmer schräg von oben, großes Raster, Möbel aus dem Katalog ziehen (oder antippen = automatisch
 // hinstellen), Geist mit grüner/roter Fläche, Einrasten zur nächsten freien Stelle, drehen, umfärben, entfernen, Rückgängig.
 import * as THREE from 'three';
-import { CFG } from '../config.js';
+import { CFG, BAL } from '../config.js';
 import { ITEM, ITEMS, CATS, PALETTE, CELL, FS, footprint, tintable, WISHES, ROOM_TYPES } from '../core/catalog.js';
 import { canPlace, findSpot, getRoom, parseRoomId, itemAvailable, isGuestRoom } from '../core/hotel.js';
 import { RW, RD, FH, roomX0, reservedCells, cellCenter, ROOM_W, ROOM_D, roomZ0, wingY, wingZc, wingLevel } from '../core/layout.js';
@@ -156,7 +156,7 @@ export class Furnish {
     if (!this.checkBuy(id)) return;
     const center = [Math.floor(RW / 2) - 1, 1];
     const sp = findSpot(this.room, this.side, id, center);
-    if (!sp) { this.app.sound.sfx('nope'); this.app.screens.toast('📦', 'Kein Platz mehr – räum etwas weg!'); return; }
+    if (!sp) { this.app.sound.sfx('nope'); this.app.screens.toast('📦', CFG.sitzen ? `${ITEM[id].name} passt nicht mehr hin – räum etwas weg oder nimm etwas Kleineres!` : 'Kein Platz mehr – räum etwas weg!'); return; }
     this.pushUndo();
     const fu = this.app.sim.buy(this.roomId, id, sp.gx, sp.gz, sp.rot);
     if (fu) this.placedFx(fu, true);
@@ -286,6 +286,7 @@ export class Furnish {
   }
   // ---------- je Bild ----------
   update(dt) {
+    if (CFG.einrichtmuenzen && this.roomId) { const h = this.app.sim.hotel, th = BAL.sterneHerzen, hi = th[h.stars]; const fp = `⭐${h.stars} ❤️${h.hearts}${hi ? '/' + hi : ''}`; const pe = $('fProg'); if (pe.textContent !== fp) pe.textContent = fp; }
     if (CFG.einrichtmuenzen && this.roomId) { const n = CFG.alles ? '∞' : String(this.app.slot.coins); const e = $('fCoinN'); if (e.textContent !== n) { e.textContent = n; $('fCoins').classList.remove('bump'); void $('fCoins').offsetWidth; $('fCoins').classList.add('bump'); } }
     for (const [k, b] of this.bounce) { b.t += dt; this.app.dirtyFurniture = true; if (b.t > 0.6) this.bounce.delete(k); }
     if (this.app.mode !== 'furnish' || !this.foot) return;

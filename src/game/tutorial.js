@@ -47,7 +47,9 @@ export class Tutorial {
     if (s?.hand === 'bubble') target = document.querySelector('#overlay .bub');
     if (s?.hand === 'go') target = document.querySelector('#overlay .badge.go');
     if (s?.hand === 'catalog' && app.mode === 'furnish') target = document.querySelector('#cList .item.want:not(.poor)') || document.querySelector('#cList .item:not(.locked):not(.poor)') || document.querySelector('#cList .item.want');
-    if (s?.hand === 'build' && app.mode === 'hotel') target = [...document.querySelectorAll('#overlay .badge.build')].find((e) => e.textContent.includes('Zimmer') && e.style.display !== 'none') || null;
+    const modalOpen = !document.getElementById('modal').classList.contains('hidden');
+    if (s?.hand === 'build' && modalOpen) target = document.querySelector('#modal .opt.want:not(.no)') || document.querySelector('#modal .opt[data-t="schlaf"]');
+    else if (s?.hand === 'build' && app.mode === 'hotel') target = [...document.querySelectorAll('#overlay .badge.build')].find((e) => e.textContent.includes('Zimmer') && e.style.display !== 'none') || null;
     // kein freier Bauplatz (schon gebaut) → Schritt überspringen
     if (s?.wait === 'room' && app.mode === 'hotel' && !app.sim.hotel.floors.some((f) => f.rooms.some((r) => !r.type))) { this.next(); return; }
     if (s?.hand === 'room' && app.mode === 'hotel') { const p = window.__game.roomScreen('1A'); target = { getBoundingClientRect: () => ({ left: p.x - 20, top: p.y - 10, width: 40, height: 40 }) }; }

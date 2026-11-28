@@ -31,6 +31,7 @@ button.big .price { font-size: 11px; font-weight: 900; color: #b07a20; }
 #starBar { display: block; width: 44px; height: 9px; border-radius: 9px; background: #f5e3e3; overflow: hidden; margin-left: 4px; }
 #starBar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffcf4a, #ff9fb7); border-radius: 9px; transition: width 0.4s; }
 #worldName { margin-left: auto; font-size: 15px; }
+#fCoins .fp { font-size: 14px; opacity: 0.85; margin-left: 4px; }
 /* n2 herzziel: „⭐2 ❤️14/28“, Balken darunter über die ganze Breite */
 #stars.ziel { position: relative; gap: 6px; padding: 4px 12px 10px; }
 #stars.ziel #starRow { letter-spacing: 0; font-size: 18px; }
@@ -193,7 +194,7 @@ button.big .price { font-size: 11px; font-weight: 900; color: #b07a20; }
 @media (min-width: 900px) and (min-height: 600px) { #bar { gap: 14px; } }
 
 /* ---------- n2 Grafik verschönern (nur mit body.deko, d. h. nicht bei ?deko=0 / „weniger Bewegung“) ---------- */
-.fly { position: fixed; left: 0; top: 0; z-index: 25; font-size: 26px; pointer-events: none; transition: transform 0.28s ease-out, opacity 0.2s; margin: -16px 0 0 -14px; filter: drop-shadow(0 2px 2px rgba(120, 60, 80, 0.3)); }
+.fly { position: fixed; left: 0; top: 0; z-index: 12; font-size: 26px; pointer-events: none; transition: transform 0.28s ease-out, opacity 0.2s; margin: -16px 0 0 -14px; filter: drop-shadow(0 2px 2px rgba(120, 60, 80, 0.3)); }
 .fly.go { transition: transform 0.65s cubic-bezier(0.5, -0.3, 0.7, 1), opacity 0.2s; }
 .konfetti { position: fixed; inset: 0; pointer-events: none; z-index: 24; overflow: hidden; }
 .konfetti i { position: absolute; top: 42%; width: 10px; height: 14px; border-radius: 3px; animation: konf 2s ease-in both; }

@@ -134,6 +134,12 @@ def g1(sp):
     while time.time() - sp.t0 < 62:
         sp.pumpe(maxb=2)
         if sp.find('#tut .nx'): sp.tippe('#tut .nx', 'Anleitung OK')
+        # n2: Anleitung fragt „＋ Zimmer: Schlafzimmer oder Restaurant?“ → wie ein Kind der Hand folgen und wählen (grün markierte Wahl zuerst)
+        tut = (sp.snap().get('tut') or '')
+        if '＋ Zimmer' in tut and sp.tippe_text('#overlay .badge.build', 'Zimmer', 'tippe ＋ Zimmer (Anleitung)'):
+            time.sleep(0.6); sp.bild('wahl_fenster')
+            if sp.tippe('#modal .opt.want:not(.no)', 'wähle grün markiertes Zimmer') or sp.tippe('#modal .opt[data-t="schlaf"]', 'wähle Schlafzimmer'):
+                time.sleep(0.4); sp.burst('gebaut', 2, 0.35)
         if sp.find('#overlay .bub') and not sp.find('#overlay .badge.go'):
             sp.tippe('#overlay .bub', 'tippe Sprechblase'); time.sleep(0.4)
             if sp.tippe('#overlay .badge.go', 'tippe Zimmer mit Herz'): sp.bild('zweiter_gast')

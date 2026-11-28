@@ -70,8 +70,8 @@ export function build(ctx) {
   let deko = null;
   if (CFG.deko) {
     // Schmetterlinge über den Blumen rund ums Hotel (nicht in den Zimmern), Pollen im Sonnenlicht über Hotel + Wiese
-    const fl = [[-10, 0, -4], [10.5, 0, -6], [-9, 0, 6.5], [4, 0, 6.8], [-14, 0, -12], [13, 0, -14], [-3, 0, 8.5], [15, 0, 2], [-16, 0, 1], [9, 0, -18], [-9, 0, -19], [0, 0, 10]];
-    const bf = makeButterflies(fl); const motes = makeMotes([-14, -24, 14, 9], { n: 140, color: '#fff0b0', size: 6, hMax: 5.5 });
+    const fl = [[-10, 0, -4], [10.5, 0, -6], [-9, 0, 6.5], [4, 0, 6.8], [-14, 0, -12], [13, 0, -14], [-3, 0, 8.5], [15, 0, 2]];
+    const bf = makeButterflies(fl); const motes = makeMotes([-14, -24, 14, 9], { n: 70, color: '#fff0b0', size: 7, hMax: 5.5 });
     if (CFG.dekoAus.has('falter')) bf.visible = false; if (CFG.dekoAus.has('pollen')) motes.visible = false;
     group.add(bf, motes); deko = { bf, motes };
   }

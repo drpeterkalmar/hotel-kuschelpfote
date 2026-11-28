@@ -31,3 +31,16 @@ Was der vorige Lauf tatsächlich getan hat, steht in `shots/<gruppe>/trace.json`
   gezielt fotografieren.
 - Querformat nach Anbau: Kamera fährt zum neuen Flügel, wartende Gäste unten aus dem Bild (G2 neu3 #39–#41).
 - D1 (echte Entscheidung in der ersten Minute) bleibt schwach – die Anleitung ist linear.
+
+## Stand 28.11.2026, Lauf `spielspass-hotel-kuschelpfote-n2-umsetzen-grafik` (Runden n2, n2b, n2c)
+- **Immer `--q "&nodrossel"` mitgeben:** Der Test-Browser (direkt per Playwright gestartet) läuft am Mac nur mit ~15 Bildern/s
+  (Zeitgeber-Drosselung). Dann schaltet die Auto-Drosselung nach 3 s Schmetterlinge/Pollen/Wind ab – die Richter sehen weniger Leben
+  als ein echtes Handy. Runde n2 lief noch ohne den Schalter.
+- G1: Nach „Fertig“ fragt die Anleitung „Noch ein Gast! Tippe ＋ Zimmer …“; der Spieler tippt „＋ Zimmer“ und nimmt die grün markierte
+  Wahl, sonst Schlafzimmer. Bau-Entscheidung kam in allen Läufen nach 40–46 s, der 2. Gast zieht danach ins neue Zimmer.
+- G3: Die Münzen springen im Zeitraffer, weil der Autopilot nebenher kauft (z. B. 36 → 30 nach dem Ausflug). Richter lesen das als
+  Zählerfehler. Nächster Lauf: Autopilot während Ausflug und Stern-Fenster anhalten (`__game.autoplay(false)`), danach wieder an.
+- Richter werten Gäste im Einrichten-Blick (Nahansicht) streng: Figur am Türrahmen/auf dem Bett = „in Möbel/Wand“. Sitzen auf Sessel und
+  Bett wird teils als „steckt im Bett“ gelesen.
+- Hochkant mit 4 Wartenden: Blasen stehen jetzt in einer Reihe; Richter bemängeln trotzdem die dicht stehenden Figuren (Warteplätze
+  1,2 m auseinander, Tiere ~1 m breit).

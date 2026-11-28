@@ -19,8 +19,8 @@ def rundgang(tag, q):
         for gname, dev in [('hoch', HOCH), ('quer', QUER)]:
             s = Session(pw, srv.base, dev, browser=b); s.ctx.add_init_script(SEED_JS)
             shot = lambda n: s.pg.screenshot(path=os.path.join(d, f'{n}_{gname}.png'))
-            s.open('?nosw' + q, wait_world=False); s.pg.wait_for_selector('#start .slot input', timeout=20000); time.sleep(1.5); shot('menu')
-            s.pg.goto(srv.base + 'index.html?nosw&slot=0&name=Emilia&avatar=cat&tutorial=0&alles=1' + q)
+            s.open('?nosw&nodrossel' + q, wait_world=False); s.pg.wait_for_selector('#start .slot input', timeout=20000); time.sleep(1.5); shot('menu')
+            s.pg.goto(srv.base + 'index.html?nosw&slot=0&name=Emilia&avatar=cat&tutorial=0&alles=1&nodrossel' + q)
             s.pg.wait_for_function("window.__app && window.__app.mode === 'hotel' && window.__app.frames > 3", timeout=60000)
             s.ev("__game.autoplay(true)"); s.ev("__game.step(260)"); s.ev("__game.closeModal()"); time.sleep(3.0); s.ev("__game.closeModal()")
             s.ev("__game.autoplay(false)"); time.sleep(1.0); shot('hotel_wiese')

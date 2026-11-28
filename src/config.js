@@ -28,10 +28,11 @@ export const CFG = {
   erstewahl: Q.get('erstewahl') !== '0',          // D1: 2. Gast kommt früh, Anleitung bietet „Schlafzimmer oder Restaurant?“, Wahl-Fenster zeigt, was es bringt
   sitzen: Q.get('sitzen') !== '0',                // A2/M4: Gäste sitzen sichtbar AUF Sessel/Sofa (Sitzhöhe, Beine vorn) und stehen nicht im Tisch
   herzziel: Q.get('herzziel') !== '0',            // D3/F2: HUD „⭐2 ❤️14/28“ statt nur dünnem Balken, Hüpfer beim Füllen
-  blasenreihe: Q.get('blasenreihe') !== '0',      // F1: viele Wartende → Blasen erst seitlich nebeneinander, dann nach oben
+  blasenreihe: Q.get('blasenreihe') !== '0',      // F1: Blasen dicht stehender Wartender als Reihe nebeneinander, Zipfel zeigt auf den Gast
   anbaukamera: Q.get('anbaukamera') !== '0',      // F1: nach dem Anbau kurz zum neuen Flügel, dann zurück (Wartende bleiben im Bild)
   einrichtmuenzen: Q.get('einrichtmuenzen') !== '0', // F2: Münzen auch beim Einrichten sichtbar
   weltsterne: Q.get('weltsterne') !== '0',        // F2: erste Ankunft in neuer Welt erklärt „hier eigene Sterne“
+  markenplatz: Q.get('markenplatz') !== '0',      // F2: „＋ Anbau“-Marke weg, wenn sie am Bildrand klebt oder „＋ Zimmer“ verdeckt (🏗️-Knopf bleibt)
   // Grafik verschönern (n2): ?deko=0 = alter Look; einzelne Teile zusätzlich abschaltbar
   deko: Q.get('deko') !== '0',
   dekoAus: new Set((Q.get('dekoaus') || '').split(',').filter(Boolean)),   // einzelne Teile aus: wolken,wind,falter,pollen,stern,wippen
