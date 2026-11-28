@@ -1,5 +1,5 @@
 // Service-Worker: offline spielbar, Cache-Busting über Inhalts-Hash (tools/update_sw.py)
-const VERSION = '8c73526b01';
+const VERSION = 'bac121ddc8';
 const CACHE = 'kuschelpfote-' + VERSION;
 const ASSETS = [
   './',
